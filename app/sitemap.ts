@@ -17,9 +17,6 @@ type PageEntry = {
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
-  // Stable-ish timestamp: day granularity so GSC does not see "changed every deploy"
-  const lastModified = new Date();
-  lastModified.setUTCHours(0, 0, 0, 0);
 
   const pages: PageEntry[] = [
     // Core
@@ -89,7 +86,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const images = imagesForSitemapPage(url);
     return {
       url,
-      lastModified,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
       ...(images.length > 0 ? { images } : {}),
