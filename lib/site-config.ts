@@ -118,8 +118,6 @@ export const agentStats = {
   servingSince: 2008,
   transactionsClosed: 500,
   volumeClosed: "$127M+",
-  averageRating: 1.0,
-  reviewCount: 1,
 };
 
 // Value Propositions
