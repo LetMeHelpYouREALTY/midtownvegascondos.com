@@ -29,7 +29,7 @@ const faqs = [
   {
     question: "What do Del Webb Lake Las Vegas homes cost?",
     answer:
-      "Production homes commonly range about $400K–$900K depending on model, upgrades, and view premiums. Newer construction may carry LID/SID assessments — verify on each listing. Call (702) 500-1980 for live inventory.",
+      "Prices depend on model, upgrades and view premiums, so ask for recent closed sales. Newer construction may carry LID/SID assessments — verify on each listing. Call (702) 500-1980 for live inventory.",
   },
   {
     question: "Is Del Webb at Lake Las Vegas age-restricted?",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   ...withPageHeroMetadata(PATH, {
     title: "Del Webb Lake Las Vegas Homes for Sale | 55+ | Dr. Jan Duffy",
     description:
-      "Del Webb at Lake Las Vegas 55+ homes — lake views, resort amenities, modern floor plans in Henderson. Often $400K–$900K. Dr. Jan Duffy. Call (702) 500-1980.",
+      "Del Webb at Lake Las Vegas 55+ homes — lake views, resort amenities, modern floor plans in Henderson. Dr. Jan Duffy. Call (702) 500-1980.",
     keywords: [
       "Del Webb Lake Las Vegas",
       "Lake Las Vegas 55 plus",
@@ -104,12 +104,12 @@ export default function DelWebbLakeLasVegasPage() {
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="text-center">
-                <div className="text-3xl font-bold text-blue-400 mb-1">$400K-$900K</div>
-                <div className="text-slate-300 text-sm">Price Range</div>
+                <div className="text-3xl font-bold text-blue-400 mb-1">Recent sales</div>
+                <div className="text-slate-300 text-sm">Ask for this month&apos;s closed sales</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-blue-400 mb-1">$200-$280</div>
-                <div className="text-slate-300 text-sm">Monthly HOA</div>
+                <div className="text-3xl font-bold text-blue-400 mb-1">HOA docs</div>
+                <div className="text-slate-300 text-sm">Monthly dues: from the resale package</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold mb-1">1,800+</div>
@@ -340,7 +340,7 @@ export default function DelWebbLakeLasVegasPage() {
             </div>
           </section>
         </div>
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: December 26, 2026</div>
       </main>
       <RealScoutListings />
       <Footer />

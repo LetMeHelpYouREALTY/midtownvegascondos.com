@@ -6,11 +6,12 @@ import { Phone, TrendingUp, DollarSign, Building, BarChart, CheckCircle, Calcula
 import type { Metadata } from "next";
 import { withPageHeroMetadata } from "@/lib/image-seo";
 import PageHero from "@/components/sections/PageHero";
+import { cityCondoNov2026, downtownCondoZips, formatUsd, LAST_UPDATED, valleyNov2026 } from "@/lib/market-data";
 
 export const metadata: Metadata = withPageHeroMetadata("/investment-properties", {
   title: "Las Vegas Investment Properties",
   description:
-    "Invest in Las Vegas real estate with Dr. Jan Duffy. Rental properties, ROI analysis, 1031 exchanges. No state income tax. Call (702) 500-1980.",
+    "Downtown Las Vegas condo investing with Dr. Jan Duffy: dated sales by ZIP code, HOA rental rules, cash-flow math and 1031 exchanges. Call (702) 500-1980.",
   keywords: [
     "Las Vegas investment property",
     "Las Vegas rental property",
@@ -20,51 +21,6 @@ export const metadata: Metadata = withPageHeroMetadata("/investment-properties",
     "cash flow properties Las Vegas",
   ],
 });
-
-const investmentAreas = [
-  {
-    area: "North Las Vegas",
-    avgPrice: "$385K",
-    avgRent: "$1,950",
-    capRate: "5.2%",
-    appreciation: "+3.2%",
-  },
-  {
-    area: "Henderson",
-    avgPrice: "$485K",
-    avgRent: "$2,300",
-    capRate: "4.5%",
-    appreciation: "+5.1%",
-  },
-  {
-    area: "Spring Valley",
-    avgPrice: "$420K",
-    avgRent: "$2,100",
-    capRate: "4.8%",
-    appreciation: "+4.0%",
-  },
-  {
-    area: "Summerlin",
-    avgPrice: "$625K",
-    avgRent: "$2,800",
-    capRate: "4.0%",
-    appreciation: "+6.8%",
-  },
-  {
-    area: "Enterprise",
-    avgPrice: "$450K",
-    avgRent: "$2,200",
-    capRate: "4.6%",
-    appreciation: "+4.5%",
-  },
-  {
-    area: "Centennial Hills",
-    avgPrice: "$495K",
-    avgRent: "$2,400",
-    capRate: "4.4%",
-    appreciation: "+4.8%",
-  },
-];
 
 export default function InvestmentPropertiesPage() {
   return (
@@ -76,8 +32,8 @@ export default function InvestmentPropertiesPage() {
         badge="Dr. Jan Duffy, REALTOR®"
         title="Las Vegas Investment Properties"
       >
-        <p className="text-xl md:text-2xl text-white/85 mb-8 max-w-3xl mx-auto">No state income tax, strong appreciation, and excellent rental yields. Discover why
-              investors choose Las Vegas—with guidance.</p>
+        <p className="text-xl md:text-2xl text-white/85 mb-8 max-w-3xl mx-auto">No state personal income tax, and downtown condo buildings with very different rental
+              rules. Run the numbers on the building before you buy.</p>
       </PageHero>
       <main className="pb-16">
         <div className="container mx-auto px-4">
@@ -93,66 +49,61 @@ export default function InvestmentPropertiesPage() {
               </div>
               <div className="text-center">
                 <TrendingUp className="h-12 w-12 text-blue-400 mx-auto mb-3" />
-                <h3 className="font-bold mb-1">Strong Appreciation</h3>
-                <p className="text-slate-400 text-sm">+4.2% YoY in 2025</p>
+                <h3 className="font-bold mb-1">{cityCondoNov2026.medianPriceFormatted} City Condo Median</h3>
+                <p className="text-slate-400 text-sm">November 2026, {cityCondoNov2026.changeYoY} from a year earlier (Rechat market data)</p>
               </div>
               <div className="text-center">
                 <Building className="h-12 w-12 text-purple-400 mx-auto mb-3" />
-                <h3 className="font-bold mb-1">Growing Population</h3>
-                <p className="text-slate-400 text-sm">Constant rental demand</p>
+                <h3 className="font-bold mb-1">More Choice for Buyers</h3>
+                <p className="text-slate-400 text-sm">{valleyNov2026.condosWithoutOffers} valley condos without offers in November 2026, {valleyNov2026.condosWithoutOffersChange} (Las Vegas REALTORS®)</p>
               </div>
               <div className="text-center">
                 <BarChart className="h-12 w-12 text-yellow-400 mx-auto mb-3" />
-                <h3 className="font-bold mb-1">Strong Cap Rates</h3>
-                <p className="text-slate-400 text-sm">4-6% typical returns</p>
+                <h3 className="font-bold mb-1">Rules Differ by Building</h3>
+                <p className="text-slate-400 text-sm">Lease minimums and rental caps come from each HOA&apos;s CC&Rs</p>
               </div>
             </div>
           </section>
 
-          {/* Market Stats */}
+          {/* Downtown condo sales by ZIP */}
           <section className="mb-16 max-w-6xl mx-auto">
-            <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Investment Property Markets | January 2026
+            <h2 className="text-3xl font-bold text-slate-900 mb-3 text-center">
+              Downtown Condo Sales by ZIP Code
             </h2>
+            <p className="text-center text-slate-600 mb-8">
+              Condos and townhomes, {downtownCondoZips.period}. Source: {downtownCondoZips.source}.
+            </p>
             <div className="overflow-x-auto">
-              <table className="w-full bg-white border border-slate-200 rounded-lg">
+              <table className="w-full bg-white border border-slate-200 rounded-lg text-sm">
                 <thead className="bg-slate-50">
                   <tr>
-                    <th className="px-6 py-3 text-left text-sm font-semibold text-slate-900">
-                      Area
-                    </th>
-                    <th className="px-6 py-3 text-left text-sm font-semibold text-slate-900">
-                      Avg Price
-                    </th>
-                    <th className="px-6 py-3 text-left text-sm font-semibold text-slate-900">
-                      Avg Rent
-                    </th>
-                    <th className="px-6 py-3 text-left text-sm font-semibold text-slate-900">
-                      Cap Rate
-                    </th>
-                    <th className="px-6 py-3 text-left text-sm font-semibold text-slate-900">
-                      Appreciation
-                    </th>
+                    <th className="px-4 py-3 text-left font-semibold text-slate-900">Area</th>
+                    <th className="px-4 py-3 text-right font-semibold text-slate-900">Sold</th>
+                    <th className="px-4 py-3 text-right font-semibold text-slate-900">Average sale</th>
+                    <th className="px-4 py-3 text-right font-semibold text-slate-900">$ / sq ft</th>
+                    <th className="px-4 py-3 text-right font-semibold text-slate-900">For sale, Nov 2026</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {investmentAreas.map((area, index) => (
-                    <tr
-                      key={area.area}
-                      className={index % 2 === 0 ? "bg-white" : "bg-slate-50"}
-                    >
-                      <td className="px-6 py-4 font-medium text-slate-900">{area.area}</td>
-                      <td className="px-6 py-4 text-slate-700">{area.avgPrice}</td>
-                      <td className="px-6 py-4 text-slate-700">{area.avgRent}/mo</td>
-                      <td className="px-6 py-4 text-green-600 font-medium">{area.capRate}</td>
-                      <td className="px-6 py-4 text-blue-600 font-medium">{area.appreciation}</td>
+                  {downtownCondoZips.rows.map((r, index) => (
+                    <tr key={r.zip} className={index % 2 === 0 ? "bg-white" : "bg-slate-50"}>
+                      <td className="px-4 py-3">
+                        <div className="font-medium text-slate-900">{r.label}</div>
+                        <div className="text-xs text-slate-500">{r.note}</div>
+                      </td>
+                      <td className="px-4 py-3 text-right text-slate-700">{r.sold}</td>
+                      <td className="px-4 py-3 text-right text-slate-700">{formatUsd(r.averagePrice)}</td>
+                      <td className="px-4 py-3 text-right text-slate-700">${r.pricePerSqFt}</td>
+                      <td className="px-4 py-3 text-right text-slate-700">{r.activeNov}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
             <p className="text-center text-slate-500 text-sm mt-4">
-              Data represents single-family rental properties. Actual returns vary by property.
+              This site does not publish rents, cap rates or return forecasts: they depend on the
+              unit, the HOA dues and the building&apos;s rental rules. Dr. Jan runs them for the
+              specific unit you are considering.
             </p>
           </section>
 
@@ -244,30 +195,31 @@ export default function InvestmentPropertiesPage() {
                 <Calculator className="h-8 w-8 text-blue-600 mb-4" />
                 <h3 className="font-bold text-lg text-slate-900 mb-2">Cap Rate (Capitalization Rate)</h3>
                 <p className="text-slate-600 text-sm mb-4">
-                  Net Operating Income ÷ Property Value. Las Vegas cap rates range from 4-6%,
-                  competitive with major metros. Higher cap rates typically mean higher risk neighborhoods.
+                  Net operating income ÷ purchase price. For a condo, subtract HOA dues, property
+                  tax, insurance, vacancy and management from the rent before you divide.
                 </p>
                 <div className="bg-slate-50 rounded p-3 text-sm">
-                  <strong>Example:</strong> $485K Henderson home renting at $2,300/mo = ~4.5% cap rate
+                  <strong>Arithmetic only (not market data):</strong> $15,000 net income ÷ $300,000 price = 5%
                 </div>
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-6">
                 <TrendingUp className="h-8 w-8 text-green-600 mb-4" />
                 <h3 className="font-bold text-lg text-slate-900 mb-2">Cash-on-Cash Return</h3>
                 <p className="text-slate-600 text-sm mb-4">
-                  Annual cash flow ÷ Cash invested. With 25% down payment and financing, Las Vegas
-                  properties often achieve 8-12% cash-on-cash returns through leverage.
+                  Annual cash flow after the mortgage payment ÷ the cash you put in (down payment
+                  plus closing costs). Higher mortgage rates shrink it quickly.
                 </p>
                 <div className="bg-slate-50 rounded p-3 text-sm">
-                  <strong>Example:</strong> $121K down on $485K property with $400/mo net = 4% cash-on-cash
+                  <strong>Arithmetic only (not market data):</strong> $3,000 yearly cash flow ÷ $75,000 invested = 4%
                 </div>
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-6">
                 <BarChart className="h-8 w-8 text-purple-600 mb-4" />
                 <h3 className="font-bold text-lg text-slate-900 mb-2">Total Return</h3>
                 <p className="text-slate-600 text-sm mb-4">
-                  Cash flow + appreciation + loan paydown + tax benefits. Las Vegas's strong appreciation
-                  (4-6% annually) combined with rental income creates total returns of 12-18%.
+                  Cash flow + change in value + loan paydown + tax benefits. Values can fall as well
+                  as rise: the valley condo median was down 13.3% in November 2026 from a year
+                  earlier (Las Vegas REALTORS®).
                 </p>
                 <div className="bg-slate-50 rounded p-3 text-sm">
                   <strong>Note:</strong> Tax benefits include depreciation, mortgage interest, and expense deductions
@@ -277,60 +229,44 @@ export default function InvestmentPropertiesPage() {
                 <DollarSign className="h-8 w-8 text-amber-600 mb-4" />
                 <h3 className="font-bold text-lg text-slate-900 mb-2">Price-to-Rent Ratio</h3>
                 <p className="text-slate-600 text-sm mb-4">
-                  Property price ÷ Annual rent. Las Vegas ratios of 15-18 indicate healthy investment
-                  potential. Ratios above 20 suggest overpriced markets.
+                  Purchase price ÷ yearly rent. A lower ratio means rent covers more of the price.
+                  Compare units in the same building rather than across the valley.
                 </p>
                 <div className="bg-slate-50 rounded p-3 text-sm">
-                  <strong>Example:</strong> $385K ÷ $23,400/year = 16.5 ratio (favorable)
+                  <strong>Arithmetic only (not market data):</strong> $300,000 ÷ $20,000 a year = 15
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Neighborhood Deep Dives */}
+          {/* Downtown buildings: what to check */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
-              Las Vegas Investment Neighborhoods: Deep Dive
+              Before You Buy a Downtown Condo to Rent
             </h2>
             <div className="space-y-6">
               <div className="bg-white rounded-xl p-6">
-                <h3 className="font-bold text-xl text-slate-900 mb-2">North Las Vegas</h3>
-                <p className="text-slate-600 mb-4">
-                  <strong>Best for: Cash flow investors.</strong> Highest cap rates in the valley (5.2%+)
-                  with lower entry prices. Growing population as Amazon, Fanatics, and other employers
-                  expand. School quality varies by area—research specific zones.
+                <h3 className="font-bold text-xl text-slate-900 mb-2">Read the CC&Rs and rental rules</h3>
+                <p className="text-slate-600">
+                  Lease minimums, caps on the number of rented units and short-term rental bans are
+                  set by each association. The HOA resale package (NRS 116.4109) includes the CC&Rs,
+                  the budget and the current dues.
                 </p>
-                <div className="grid grid-cols-3 gap-4 text-sm">
-                  <div><span className="font-medium">Entry:</span> $350K-$450K</div>
-                  <div><span className="font-medium">Rent:</span> $1,800-$2,200</div>
-                  <div><span className="font-medium">Tenant Pool:</span> Working families, warehouse workers</div>
-                </div>
               </div>
               <div className="bg-white rounded-xl p-6">
-                <h3 className="font-bold text-xl text-slate-900 mb-2">Henderson</h3>
-                <p className="text-slate-600 mb-4">
-                  <strong>Best for: Balanced investors.</strong> Premium tenant quality, nearby public schools,
-                  and steady appreciation. Lower vacancy rates and longer tenant retention offset
-                  slightly lower cap rates.
+                <h3 className="font-bold text-xl text-slate-900 mb-2">Check the reserve study</h3>
+                <p className="text-slate-600">
+                  Older towers and loft conversions can face large repairs. The resale package
+                  includes a reserve study summary; ask about any planned special assessments.
                 </p>
-                <div className="grid grid-cols-3 gap-4 text-sm">
-                  <div><span className="font-medium">Entry:</span> $450K-$600K</div>
-                  <div><span className="font-medium">Rent:</span> $2,100-$2,800</div>
-                  <div><span className="font-medium">Tenant Pool:</span> Professionals, families, retirees</div>
-                </div>
               </div>
               <div className="bg-white rounded-xl p-6">
-                <h3 className="font-bold text-xl text-slate-900 mb-2">Summerlin</h3>
-                <p className="text-slate-600 mb-4">
-                  <strong>Best for: Appreciation investors.</strong> Premium neighborhood with strongest
-                  appreciation (6.8% YoY). Lower cap rates but exceptional tenant quality and
-                  very low vacancy. Best-in-class schools and amenities.
+                <h3 className="font-bold text-xl text-slate-900 mb-2">Know what is being built nearby</h3>
+                <p className="text-slate-600">
+                  The City of Las Vegas lists new apartment projects in the Arts District (Gemma,
+                  337 units; Myles, 311 units) and Symphony Park (Capella and Bria). New rentals
+                  nearby compete with condo rentals for the same tenants.
                 </p>
-                <div className="grid grid-cols-3 gap-4 text-sm">
-                  <div><span className="font-medium">Entry:</span> $550K-$800K</div>
-                  <div><span className="font-medium">Rent:</span> $2,500-$3,500</div>
-                  <div><span className="font-medium">Tenant Pool:</span> Executives, tech workers, medical professionals</div>
-                </div>
               </div>
             </div>
           </section>
@@ -344,8 +280,7 @@ export default function InvestmentPropertiesPage() {
               <p className="text-slate-700 mb-6">
                 A 1031 exchange lets you defer capital gains taxes by reinvesting proceeds from
                 a sold investment property into a "like-kind" replacement property. Las Vegas is a
-                popular destination for 1031 exchanges due to no state income tax, strong cash flow,
-                and appreciation potential.
+                common destination for 1031 exchanges because Nevada has no state personal income tax.
               </p>
               <div className="grid md:grid-cols-2 gap-6 mb-6">
                 <div>
@@ -374,11 +309,11 @@ export default function InvestmentPropertiesPage() {
                     </li>
                     <li className="flex items-start">
                       <CheckCircle className="h-5 w-5 text-blue-500 mr-2 mt-0.5 flex-shrink-0" />
-                      <div>Strong appreciation outpaces many markets</div>
+                      <div>Condo, townhome and single-family options in one metro</div>
                     </li>
                     <li className="flex items-start">
                       <CheckCircle className="h-5 w-5 text-blue-500 mr-2 mt-0.5 flex-shrink-0" />
-                      <div>Excellent cash flow in most neighborhoods</div>
+                      <div>Replacement property can be anywhere in the U.S.</div>
                     </li>
                   </ul>
                 </div>
@@ -400,7 +335,7 @@ export default function InvestmentPropertiesPage() {
               {[
                 {
                   q: "What returns can I expect from Las Vegas rental property?",
-                  a: "Typical cap rates range from 4-6%, with appreciation adding another 4-5% annually in recent years. Total returns of 8-10% are achievable in the right neighborhoods. Dr. Jan provides detailed ROI analysis on any property you're considering.",
+                  a: "It depends on the unit, the HOA dues and what the building allows, so this site does not publish typical returns. Dr. Jan runs cash flow, cap rate and price-to-rent figures for the specific unit you are considering, using recent sales and current dues.",
                 },
                 {
                   q: "Do you help out-of-state investors?",
@@ -412,7 +347,7 @@ export default function InvestmentPropertiesPage() {
                 },
                 {
                   q: "What's the best area for investment properties?",
-                  a: "It depends on your strategy. North Las Vegas offers the best cap rates, while Summerlin provides stronger appreciation. Henderson balances both. Dr. Jan analyzes your goals to recommend the right areas.",
+                  a: "It depends on your strategy and the building's rules. Downtown, prices differ a lot by ZIP code: from December 2025 through November 2026, condos averaged about $346,100 in 89101 and $180,000 in 89104 (Rechat market data). Dr. Jan compares buildings that allow the kind of rental you plan.",
                 },
               ].map((faq, index) => (
                 <div key={index} className="bg-slate-50 rounded-lg p-6">
@@ -442,7 +377,7 @@ export default function InvestmentPropertiesPage() {
         </div>
 
         {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: {LAST_UPDATED}</div>
       </main>
       <RealScoutListings />
       <Footer />

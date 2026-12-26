@@ -25,6 +25,7 @@ import {
 import type { Metadata } from "next";
 import { withPageHeroMetadata } from "@/lib/image-seo";
 import PageHero from "@/components/sections/PageHero";
+import SourcedMarketSnapshot from "@/components/sections/SourcedMarketSnapshot";
 
 export const metadata: Metadata = withPageHeroMetadata("/55-plus-communities", {
   title:
@@ -76,7 +77,7 @@ const faqSchema = {
       name: "What do HOA fees cover in 55+ communities?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "HOA fees in Las Vegas 55+ communities typically cover access to clubhouses, pools, fitness centers, golf courses, organized activities, landscaping, and exterior maintenance. Fees range from $150-$500/month depending on amenities. Some communities have separate golf memberships.",
+        text: "HOA fees in Las Vegas 55+ communities typically cover access to clubhouses, pools, fitness centers, golf courses, organized activities, landscaping, and exterior maintenance. Dues differ by community and change over time, so get the current amount from the HOA's resale package. Some communities have separate golf memberships.",
       },
     },
     {
@@ -84,7 +85,7 @@ const faqSchema = {
       name: "Are 55+ communities a good investment?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, Las Vegas 55+ communities have shown strong appreciation due to limited supply and growing demand from retiring Baby Boomers. Sun City Summerlin homes have appreciated 40%+ over 5 years. The lifestyle amenities also make properties easier to sell.",
+        text: "Values move with the wider market, and nobody can promise appreciation. In November 2026 the valley single-family median was $476,000, down 2.7% from a year earlier (Las Vegas REALTORS®). Dr. Jan can pull recent sales for the specific 55+ community you are considering.",
       },
     },
     {
@@ -100,7 +101,7 @@ const faqSchema = {
       name: "Why do California residents move to Las Vegas 55+ communities?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "California retirees choose Las Vegas for no state income tax, lower property prices (often 50-60% less than California), lower cost of living, warm weather, world-class healthcare, and the ability to get more home and amenities for their money. Many can sell their California home and buy in Las Vegas with cash to spare.",
+        text: "California retirees choose Las Vegas for no state income tax, lower home prices, a lower cost of living, warm weather, world-class healthcare, and the ability to get more home and amenities for their money. Many can sell their California home and buy in Las Vegas with cash to spare.",
       },
     },
   ],
@@ -135,8 +136,6 @@ const communities = [
     slug: "sun-city-summerlin",
     location: "Summerlin, Las Vegas",
     ageRequirement: "55+ (at least one resident)",
-    hoaFees: "$155-$195/month",
-    priceRange: "$320,000 - $850,000",
     homes: "7,700+ homes",
     amenities: ["3 golf courses", "4 rec centers", "100+ clubs", "Pools"],
     highlights: [
@@ -155,8 +154,6 @@ const communities = [
     slug: "sun-city-anthem",
     location: "Henderson",
     ageRequirement: "55+ (at least one resident)",
-    hoaFees: "$180-$230/month",
-    priceRange: "$350,000 - $1,200,000",
     homes: "7,100+ homes",
     amenities: ["2 golf courses", "64K sf clubhouse", "80+ clubs", "Pools"],
     highlights: [
@@ -174,8 +171,6 @@ const communities = [
     slug: "sun-city-aliante",
     location: "North Las Vegas",
     ageRequirement: "55+ (at least one resident)",
-    hoaFees: "$140-$175/month",
-    priceRange: "$280,000 - $550,000",
     homes: "2,800+ homes",
     amenities: ["Golf course", "Fitness center", "Pools", "Tennis"],
     highlights: [
@@ -193,8 +188,6 @@ const communities = [
     slug: "del-webb-lake-las-vegas",
     location: "Henderson (Lake Las Vegas)",
     ageRequirement: "55+ (at least one resident)",
-    hoaFees: "$200-$280/month",
-    priceRange: "$400,000 - $900,000",
     homes: "1,800+ homes",
     amenities: ["Lake access", "Resort pools", "Fitness", "Pickleball"],
     highlights: [
@@ -212,8 +205,6 @@ const communities = [
     slug: "heritage-stonebridge",
     location: "Summerlin",
     ageRequirement: "55+ (at least one resident)",
-    hoaFees: "$175-$220/month",
-    priceRange: "$400,000 - $750,000",
     homes: "1,100+ homes",
     amenities: ["Clubhouse", "Pool & spa", "Fitness", "Social clubs"],
     highlights: [
@@ -231,8 +222,6 @@ const communities = [
     slug: "solera-anthem",
     location: "Henderson",
     ageRequirement: "55+ (all residents)",
-    hoaFees: "$170-$210/month",
-    priceRange: "$380,000 - $650,000",
     homes: "1,200+ homes",
     amenities: ["Guard-gated", "Clubhouse", "Fitness", "Tennis"],
     highlights: [
@@ -250,8 +239,6 @@ const communities = [
     slug: "trilogy-summerlin",
     location: "Summerlin",
     ageRequirement: "55+ (at least one resident)",
-    hoaFees: "$250-$350/month",
-    priceRange: "$500,000 - $1,100,000",
     homes: "800+ homes",
     amenities: ["Farm-to-table dining", "Spa", "Fitness", "Resort pool"],
     highlights: [
@@ -269,8 +256,6 @@ const communities = [
     slug: null, // No dedicated page yet
     location: "Summerlin",
     ageRequirement: "55+ (at least one resident)",
-    hoaFees: "$140-$180/month",
-    priceRange: "$280,000 - $550,000",
     homes: "2,300+ homes",
     amenities: ["Golf course", "Pools", "Fitness", "Social clubs"],
     highlights: [
@@ -318,7 +303,7 @@ const lifestyleBenefits = [
   },
   {
     icon: Sun,
-    title: "300+ Days of Sunshine",
+    title: "Sunny, Dry Climate",
     description:
       "Perfect weather for golf, hiking, and outdoor activities year-round.",
   },
@@ -379,36 +364,7 @@ export default function FiftyFiveCommunitiesPage() {
             </nav>
           </div>
 
-          {/* Quick Stats */}
-          <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
-            <h2 className="text-2xl font-bold mb-8 text-center">
-              Las Vegas 55+ Market Overview | January 2026
-            </h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-amber-400 mb-1">
-                  25,000+
-                </div>
-                <div className="text-slate-300 text-sm">55+ Homes Available</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-1">
-                  $280K-$1.2M
-                </div>
-                <div className="text-slate-300 text-sm">Price Range</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">$140-$350</div>
-                <div className="text-slate-300 text-sm">Monthly HOA Range</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-1">
-                  +5.8%
-                </div>
-                <div className="text-slate-300 text-sm">YoY Appreciation</div>
-              </div>
-            </div>
-          </section>
+          <SourcedMarketSnapshot title="Las Vegas Market, November 2026" />
 
           {/* California Relocator Section */}
           <section className="mb-16 max-w-5xl mx-auto">
@@ -427,25 +383,25 @@ export default function FiftyFiveCommunitiesPage() {
                   </p>
                   <div className="grid md:grid-cols-3 gap-4 mb-4">
                     <div className="bg-white rounded-lg p-4 text-center">
-                      <div className="text-2xl font-bold text-green-600">0%</div>
+                      <div className="text-2xl font-bold text-green-600">None</div>
                       <div className="text-sm text-slate-600">
-                        State Income Tax
+                        Nevada state personal income tax
                       </div>
                     </div>
                     <div className="bg-white rounded-lg p-4 text-center">
                       <div className="text-2xl font-bold text-green-600">
-                        50-60%
+                        $476,000
                       </div>
                       <div className="text-sm text-slate-600">
-                        Less Than CA Prices
+                        Valley single-family median, Nov 2026 (Las Vegas REALTORS®)
                       </div>
                     </div>
                     <div className="bg-white rounded-lg p-4 text-center">
                       <div className="text-2xl font-bold text-green-600">
-                        45 min
+                        Short
                       </div>
                       <div className="text-sm text-slate-600">
-                        Flight to See Family
+                        Flights to Southern California
                       </div>
                     </div>
                   </div>
@@ -555,22 +511,6 @@ export default function FiftyFiveCommunitiesPage() {
                     </div>
 
                     <div className="grid grid-cols-2 gap-4 mb-4">
-                      <div>
-                        <div className="text-xs text-slate-500 uppercase tracking-wide mb-1">
-                          Starting Price
-                        </div>
-                        <div className="font-bold text-slate-900">
-                          {community.priceRange.split(" - ")[0]}+
-                        </div>
-                      </div>
-                      <div>
-                        <div className="text-xs text-slate-500 uppercase tracking-wide mb-1">
-                          HOA Fees
-                        </div>
-                        <div className="font-bold text-slate-900">
-                          {community.hoaFees}
-                        </div>
-                      </div>
                       <div>
                         <div className="text-xs text-slate-500 uppercase tracking-wide mb-1">
                           Age Requirement
@@ -739,8 +679,9 @@ export default function FiftyFiveCommunitiesPage() {
                 <p className="text-slate-600">
                   HOA fees typically cover access to clubhouses, pools, fitness
                   centers, golf courses, organized activities, landscaping, and
-                  exterior maintenance. Fees range from $140-$350/month depending
-                  on amenities. Some communities have separate golf memberships.
+                  exterior maintenance. Dues differ by community and change over time, so get
+                  the current amount from the HOA&apos;s resale package. Some communities have
+                  separate golf memberships.
                 </p>
               </div>
               <div className="bg-white border border-slate-200 rounded-lg p-6">
@@ -750,7 +691,7 @@ export default function FiftyFiveCommunitiesPage() {
                 </h3>
                 <p className="text-slate-600">
                   California retirees love Las Vegas for no state income tax,
-                  lower property prices (50-60% less), lower cost of living, warm
+                  lower home prices, a lower cost of living, warm
                   weather, world-class healthcare, and the ability to get more
                   home and amenities for their money. Many sell their California
                   home and buy in Las Vegas with cash to spare.
@@ -871,7 +812,7 @@ export default function FiftyFiveCommunitiesPage() {
           </section>
         </div>
         <div className="text-center text-sm text-slate-500 mt-8">
-          Last Updated: January 2026
+          Last Updated: December 26, 2026
         </div>
       </main>
       <RealScoutListings />

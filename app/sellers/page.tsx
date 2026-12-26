@@ -21,6 +21,7 @@ import type { Metadata } from "next";
 import { withPageHeroMetadata } from "@/lib/image-seo";
 import { hyperlocalMeta, midtownServiceSchema } from "@/lib/hyperlocal-content";
 import PageHero from "@/components/sections/PageHero";
+import SourcedMarketSnapshot from "@/components/sections/SourcedMarketSnapshot";
 
 export const metadata: Metadata = withPageHeroMetadata("/sellers", {
   title: hyperlocalMeta.sellers.title,
@@ -134,35 +135,7 @@ export default function SellersPage() {
       <main className="pb-16">
         <div className="container mx-auto px-4">
 
-          {/* Market Stats */}
-          <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
-            <h2 className="text-2xl font-bold mb-4 text-center">
-              Las Vegas Seller Market Statistics | January 2026
-            </h2>
-            <p className="text-slate-300 text-center max-w-3xl mx-auto mb-8">
-              The Las Vegas housing market remains favorable for sellers with low inventory and 
-              steady demand. Well-priced homes are selling quickly, and appreciation continues 
-              to outpace national averages. Here's what sellers need to know about current conditions.
-            </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-1">+4.2%</div>
-                <div className="text-slate-300 text-sm">Year-Over-Year Appreciation</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">28 Days</div>
-                <div className="text-slate-300 text-sm">Avg. Days on Market</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">2.1 Mo</div>
-                <div className="text-slate-300 text-sm">Inventory (Seller's Market)</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">98.5%</div>
-                <div className="text-slate-300 text-sm">List-to-Sale Price Ratio</div>
-              </div>
-            </div>
-          </section>
+          <SourcedMarketSnapshot title="Downtown Condo Market, November 2026" />
 
           {/* Benefits */}
           <section className="mb-16 max-w-6xl mx-auto">
@@ -345,9 +318,9 @@ export default function SellersPage() {
               </div>
               <div className="text-center">
                 <TrendingUp className="h-24 w-24 text-blue-200 mx-auto mb-4" />
-                <p className="text-2xl font-bold">$450,000</p>
-                <p className="text-blue-200">Median Home Price (Jan 2026)</p>
-                <p className="text-blue-300 text-sm mt-2">Up 4.2% from last year</p>
+                <p className="text-2xl font-bold">$290,000</p>
+                <p className="text-blue-200">City of Las Vegas condo median (Nov 2026)</p>
+                <p className="text-blue-300 text-sm mt-2">Up 5.1% from a year earlier · Rechat market data</p>
               </div>
             </div>
           </section>
@@ -365,7 +338,7 @@ export default function SellersPage() {
               {[
                 {
                   q: "How long will it take to sell my Las Vegas home?",
-                  a: "Well-priced Las Vegas homes are selling in an average of 28 days. Luxury homes ($1M+) may take 45+ days. The key is pricing correctly from day one—overpriced homes can sit for months, losing both time and money.",
+                  a: "Downtown condos have sold more slowly than houses: over the 12 months through November 2026, condos in ZIP 89101 averaged 75 days on the market and in ZIP 89102, 47 days (Rechat market data). Valley-wide, 59.8% of condos sold within 60 days in November 2026 (Las Vegas REALTORS®). Pricing against recent sales in your own building matters most.",
                 },
                 {
                   q: "What do I need to do to prepare my home for sale?",
@@ -373,7 +346,7 @@ export default function SellersPage() {
                 },
                 {
                   q: "How do you market my home?",
-                  a: "Your home gets professional photography, virtual tours, drone video (when appropriate), MLS syndication to 100+ websites, nationwide referral network exposure, social media promotion, and targeted digital advertising. It's the most comprehensive marketing available in Las Vegas real estate.",
+                  a: "Your home gets professional photography, virtual tours, drone video (when appropriate), MLS syndication to major home-search websites, nationwide referral network exposure, social media promotion, and targeted digital advertising. It's the most comprehensive marketing available in Las Vegas real estate.",
                 },
                 {
                   q: "What are your commission rates?",
@@ -381,7 +354,7 @@ export default function SellersPage() {
                 },
                 {
                   q: "Should I wait for prices to go higher?",
-                  a: "Current appreciation of 4.2% year-over-year suggests prices are stable with gradual increases. Timing the market is difficult—most sellers do better by listing when ready rather than waiting. Dr. Jan can provide a personalized market analysis to help you decide.",
+                  a: "Nobody can promise that. In November 2026 the City of Las Vegas condo median was up 5.1% from a year earlier (Rechat market data), while the valley-wide condo median was down 13.3% (Las Vegas REALTORS®). Timing the market is difficult; Dr. Jan can show you recent sales in your building to help you decide.",
                 },
                 {
                   q: "Do I need to be moved out before listing?",
@@ -423,7 +396,7 @@ export default function SellersPage() {
         </div>
 
         {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: December 26, 2026</div>
       </main>
       <RealScoutListings />
       <Footer />

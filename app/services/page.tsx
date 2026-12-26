@@ -128,7 +128,7 @@ const buyerTypes = [
   {
     title: "California Relocators",
     href: "/buyers/california-relocator",
-    description: "Moving from CA? Save on state income tax and enjoy 40-60% lower home prices.",
+    description: "Moving from California? Nevada has no state personal income tax, and the City of Las Vegas condo median was $290,000 in November 2026 (Rechat market data).",
   },
   {
     title: "First-Time Home Buyers",
@@ -499,7 +499,7 @@ export default function ServicesPage() {
         </div>
 
         {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: December 26, 2026</div>
       </main>
       <RealScoutListings />
       <Footer />

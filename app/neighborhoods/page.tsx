@@ -45,10 +45,6 @@ export default function NeighborhoodsPage() {
                   <MapPin className="h-5 w-5 text-blue-500 flex-shrink-0" />
                 </div>
                 <p className="text-slate-600 text-sm mb-4 line-clamp-2">{area.description}</p>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="font-semibold text-blue-600">{area.medianPrice}</span>
-                  <span className="text-green-600">{area.priceChange} YoY</span>
-                </div>
                 <div className="mt-4 flex items-center text-blue-600 text-sm font-medium">
                   View condos
                   <ArrowRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />

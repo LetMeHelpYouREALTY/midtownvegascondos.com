@@ -53,10 +53,10 @@ const schema = {
         },
         {
           "@type": "Question",
-          name: "What is the median midtown condo price?",
+          name: "What do downtown Las Vegas condos sell for?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: `As of ${marketStats.lastUpdated}, the midtown condo median is about ${marketStats.midtown.medianPriceFormatted} with roughly ${marketStats.midtown.daysOnMarket} days on market. Call ${agentInfo.phone} for live comps.`,
+            text: `In ${marketStats.lastUpdated}, the condo and townhome median for the City of Las Vegas was ${marketStats.midtown.medianPriceFormatted} (Source: ${marketStats.source}). From December 2025 through November 2026, condos in ZIP 89101 sold for an average of about $346,100. Call ${agentInfo.phone} for recent sales in a specific building.`,
           },
         },
       ],
@@ -89,9 +89,9 @@ export default function MidtownRealEstatePage() {
         <div className="container mx-auto px-4 max-w-5xl">
           <p data-midtown-summary className="text-lg text-slate-700 mb-10 max-w-3xl">
             Midtown real estate means walkable ownership: gallery nights, Main Street dining,
-            Strip-adjacent high-rises, and new residences at 921 S Main St. Median midtown condo
-            price sits near {marketStats.midtown.medianPriceFormatted} (
-            {marketStats.lastUpdated}).
+            Strip-adjacent high-rises, and new residences planned at 921 S Main St. The City of Las
+            Vegas condo and townhome median was {marketStats.midtown.medianPriceFormatted} in{" "}
+            {marketStats.lastUpdated} (Source: {marketStats.source}).
           </p>
 
           <section className="mb-14">
@@ -106,10 +106,7 @@ export default function MidtownRealEstatePage() {
                   href={`/neighborhoods/${area.slug}`}
                   className="rounded-lg border border-slate-200 p-4 hover:border-blue-300 transition-colors"
                 >
-                  <div className="flex justify-between gap-2 mb-1">
-                    <h3 className="font-semibold text-slate-900">{area.name}</h3>
-                    <span className="text-sm text-blue-600">{area.medianPrice}</span>
-                  </div>
+                  <h3 className="font-semibold text-slate-900 mb-1">{area.name}</h3>
                   <p className="text-sm text-slate-600 line-clamp-2">{area.description}</p>
                 </Link>
               ))}

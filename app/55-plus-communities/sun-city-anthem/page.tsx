@@ -26,7 +26,7 @@ import {
 export const metadata: Metadata = withPageHeroMetadata("/55-plus-communities/sun-city-anthem", {
   title: "Sun City Anthem Homes for Sale",
   description:
-    "Henderson's premier 55+ community. Sun City Anthem homes from $350K-$1.2M. 2 championship golf courses, stunning mountain views. Dr. Jan Duffy. Call (702) 500-1980.",
+    "Henderson's premier 55+ community. Sun City Anthem homes with 2 championship golf courses, stunning mountain views. Dr. Jan Duffy. Call (702) 500-1980.",
   keywords: [
     "Sun City Anthem homes for sale",
     "Sun City Anthem Henderson",
@@ -67,12 +67,12 @@ const sunCityAnthemFaqs = [
   {
     question: "What are the HOA fees at Sun City Anthem?",
     answer:
-      "Monthly HOA fees at Sun City Anthem range from $180-$230 depending on the neighborhood and home type. Fees cover access to all community amenities, common area maintenance, and some utilities.",
+      "Dues depend on the neighborhood and home type and change over time, so get the current amount from the HOA's resale package. Dues cover access to community amenities and common area maintenance.",
   },
   {
     question: "What is the price range for homes in Sun City Anthem?",
     answer:
-      "Homes in Sun City Anthem range from approximately $350,000 to $1.2 million. The Liberty section offers more affordable options, while Heritage and Eagle's Landing feature premium homes with the best views.",
+      "Prices vary by section, size and view. Liberty generally has smaller, older homes, while Heritage and Eagle's Landing have larger homes with wider views. Ask Dr. Jan for recent closed sales in the section you like.",
   },
   {
     question: "Does Sun City Anthem have golf courses?",
@@ -88,11 +88,10 @@ const pageSchemas = combineSchemas(
     name: "Sun City Anthem",
     description:
       "Premier 55+ active adult community in Henderson, Nevada. Built by Del Webb, featuring 7,100+ homes, championship golf, 64,000 sq ft clubhouse, and stunning mountain views.",
-    priceRange: "$350,000 - $1,200,000",
+    priceRange: "$$-$$$",
     numberOfHomes: 7100,
     yearBuilt: "1998-2008",
     amenities: communityAmenities,
-    hoaFees: "$180-$230/month",
     latitude: 35.9631,
     longitude: -115.0892,
     ageRestriction: "55+",
@@ -111,7 +110,7 @@ export default function SunCityAnthemPage() {
         pagePath="/55-plus-communities/sun-city-anthem"
         includeBreadcrumb={false}
         title="Sun City Anthem"
-        subtitle="7,100+ homes. Mountain views. Henderson safety. Championship golf."
+        subtitle="7,100+ homes. Mountain views. Anthem Center. Championship golf."
       />
       <main className="pb-16">
         <div className="container mx-auto px-4">
@@ -132,12 +131,12 @@ export default function SunCityAnthemPage() {
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-1">$350K-$1.2M</div>
-                <div className="text-slate-300 text-sm">Price Range</div>
+                <div className="text-3xl font-bold text-green-400 mb-1">Recent sales</div>
+                <div className="text-slate-300 text-sm">Ask for this month&apos;s closed sales</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-1">$180-$230</div>
-                <div className="text-slate-300 text-sm">Monthly HOA</div>
+                <div className="text-3xl font-bold text-green-400 mb-1">HOA docs</div>
+                <div className="text-slate-300 text-sm">Monthly dues: from the resale package</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold mb-1">7,100+</div>
@@ -160,7 +159,7 @@ export default function SunCityAnthemPage() {
                 <strong>Sun City Anthem</strong> brings the legendary Sun City lifestyle to Henderson,
                 Nevada's second-largest city. Built by Del Webb from 1998-2008, this
                 7,100+ home community offers stunning mountain views, championship golf, and
-                resort-caliber amenities—all within Henderson's renowned safety and quality of life.
+                resort-caliber amenities in Henderson.
               </p>
               <p>
                 The community's centerpiece is the Anthem Center, a 64,000 sq ft clubhouse featuring
@@ -185,9 +184,8 @@ export default function SunCityAnthemPage() {
                     Why Henderson Matters
                   </h3>
                   <p className="text-slate-700 mb-4">
-                    Henderson Police publish crime data online. For 55+ buyers,
-                    this translates to peace of mind, stable property values, and a community that
-                    attracts similar residents who value safety and quality of life.
+                    Henderson is its own city, with its own parks, police and services. Crime data
+                    is public: Henderson Police publish a crime map online for any address.
                   </p>
                   <div className="grid md:grid-cols-3 gap-4">
                     <div className="text-center bg-white rounded-lg p-4">
@@ -262,28 +260,27 @@ export default function SunCityAnthemPage() {
               <div className="bg-white rounded-xl p-6 border border-slate-200">
                 <h3 className="font-bold text-slate-900 mb-2">Liberty</h3>
                 <p className="text-slate-600 text-sm mb-3">
-                  Original phase with established landscaping. Close to Anthem Center. Most
-                  affordable options starting around $350K.
+                  Original phase with established landscaping. Close to Anthem Center. Generally the
+                  smaller, older homes.
                 </p>
               </div>
               <div className="bg-white rounded-xl p-6 border border-slate-200">
                 <h3 className="font-bold text-slate-900 mb-2">Independence</h3>
                 <p className="text-slate-600 text-sm mb-3">
-                  Mid-range pricing with mountain views. Popular floor plans and good lot sizes.
-                  $450K-$700K range.
+                  Mountain views, popular floor plans and good lot sizes.
                 </p>
               </div>
               <div className="bg-white rounded-xl p-6 border border-slate-200">
                 <h3 className="font-bold text-slate-900 mb-2">Heritage</h3>
                 <p className="text-slate-600 text-sm mb-3">
-                  Premium section with larger custom homes. Best views, largest lots. $700K-$1M+.
+                  Premium section with larger custom homes. Wider views and larger lots.
                 </p>
               </div>
               <div className="bg-white rounded-xl p-6 border border-slate-200">
                 <h3 className="font-bold text-slate-900 mb-2">Eagle's Landing</h3>
                 <p className="text-slate-600 text-sm mb-3">
                   Elevated homes with panoramic Strip and mountain views. Luxury finishes
-                  throughout. $800K-$1.2M.
+                  throughout.
                 </p>
               </div>
             </div>
@@ -331,7 +328,7 @@ export default function SunCityAnthemPage() {
             </div>
           </section>
         </div>
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: December 26, 2026</div>
       </main>
       <RealScoutListings />
       <Footer />

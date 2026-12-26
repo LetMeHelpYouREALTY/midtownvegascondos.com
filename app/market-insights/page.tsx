@@ -17,6 +17,7 @@ import {
 import type { Metadata } from "next";
 import { withPageHeroMetadata } from "@/lib/image-seo";
 import PageHero from "@/components/sections/PageHero";
+import { downtownCondoZips, formatUsd, mortgageRate, valleyNov2026, cityCondoNov2026 } from "@/lib/market-data";
 
 export const metadata: Metadata = withPageHeroMetadata("/market-insights", {
   title: "Las Vegas Real Estate Market Insights 2026",
@@ -73,29 +74,21 @@ export default function MarketInsightsPage() {
           {/* Key Drivers */}
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
             <h2 className="text-3xl font-bold mb-8 text-center">
-              5 Forces Driving Las Vegas Real Estate in 2026
+              5 Numbers Behind the Las Vegas Market, December 2026
             </h2>
             <div className="grid md:grid-cols-5 gap-4">
-              <div className="text-center">
-                <div className="text-3xl font-bold text-amber-400 mb-2">37%</div>
-                <div className="text-slate-300 text-sm">California Migration</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-blue-400 mb-2">0%</div>
-                <div className="text-slate-300 text-sm">State Income Tax</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-2">$1B+</div>
-                <div className="text-slate-300 text-sm">Data Center Investment</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-purple-400 mb-2">2.8%</div>
-                <div className="text-slate-300 text-sm">Job Growth Rate</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold text-red-400 mb-2">45M</div>
-                <div className="text-slate-300 text-sm">Annual Visitors</div>
-              </div>
+              {[
+                { value: valleyNov2026.condoMedian, label: "Valley condo median, Nov 2026 (Las Vegas REALTORS®)", color: "text-amber-400" },
+                { value: cityCondoNov2026.medianPriceFormatted, label: "City of Las Vegas condo median, Nov 2026 (Rechat)", color: "text-blue-400" },
+                { value: valleyNov2026.condosWithoutOffers, label: "Valley condos without offers, Nov 2026 (Las Vegas REALTORS®)", color: "text-green-400" },
+                { value: mortgageRate.thirtyYear, label: "30-year fixed, week of Dec 24, 2026 (Freddie Mac)", color: "text-purple-400" },
+                { value: "None", label: "Nevada state personal income tax", color: "text-red-400" },
+              ].map(({ value, label, color }) => (
+                <div key={label} className="text-center">
+                  <div className={`text-3xl font-bold ${color} mb-2`}>{value}</div>
+                  <div className="text-slate-300 text-sm">{label}</div>
+                </div>
+              ))}
             </div>
           </section>
 
@@ -127,8 +120,8 @@ export default function MarketInsightsPage() {
                   <li className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-green-500 mr-2 mt-0.5 flex-shrink-0" />
                     <span className="text-slate-700">
-                      <strong>Henderson appreciation:</strong> Tech jobs driving Henderson home
-                      values up 5.1% YoY—outpacing valley average
+                      <strong>Jobs outside gaming:</strong> Data centers and tech employers add
+                      to the valley&apos;s job base
                     </span>
                   </li>
                   <li className="flex items-start">
@@ -159,17 +152,16 @@ export default function MarketInsightsPage() {
             <div className="grid md:grid-cols-2 gap-8">
               <div>
                 <p className="text-blue-100 mb-6">
-                  California remains the #1 source of Las Vegas home buyers. Understanding this
-                  migration pattern is essential for both buyers and sellers.
+                  Many Las Vegas buyers move from California. Here is what they compare.
                 </p>
                 <div className="space-y-4">
                   <div className="bg-white/10 rounded-lg p-4">
-                    <div className="text-2xl font-bold">37%</div>
-                    <div className="text-blue-200 text-sm">of all Las Vegas buyers from CA</div>
+                    <div className="text-2xl font-bold">{valleyNov2026.singleFamilyMedian}</div>
+                    <div className="text-blue-200 text-sm">Valley single-family median, Nov 2026 (Las Vegas REALTORS®)</div>
                   </div>
                   <div className="bg-white/10 rounded-lg p-4">
-                    <div className="text-2xl font-bold">$250K+</div>
-                    <div className="text-blue-200 text-sm">Avg. equity CA buyers bring</div>
+                    <div className="text-2xl font-bold">{valleyNov2026.cashShare}</div>
+                    <div className="text-blue-200 text-sm">Valley sales paid in cash, Nov 2026 (Las Vegas REALTORS®)</div>
                   </div>
                   <div className="bg-white/10 rounded-lg p-4">
                     <div className="text-2xl font-bold">Bay Area & LA</div>
@@ -182,11 +174,11 @@ export default function MarketInsightsPage() {
                 <ul className="space-y-2 text-blue-100">
                   <li className="flex items-start">
                     <span className="text-amber-400 mr-2">1.</span>
-                    <span><strong>Tax savings:</strong> 9.3%-13.3% state income tax eliminated</span>
+                    <span><strong>Taxes:</strong> Nevada has no state personal income tax</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-amber-400 mr-2">2.</span>
-                    <span><strong>Housing costs:</strong> 40-60% less than comparable CA markets</span>
+                    <span><strong>Housing costs:</strong> compare with the medians above</span>
                   </li>
                   <li className="flex items-start">
                     <span className="text-amber-400 mr-2">3.</span>
@@ -229,7 +221,7 @@ export default function MarketInsightsPage() {
                   WNBA Aces, and potential MLB/NBA expansion diversify the economy.
                 </p>
                 <div className="text-green-600 font-semibold text-sm">
-                  Impact: West Las Vegas appreciation, job creation
+                  Impact: job creation
                 </div>
               </div>
               <div className="bg-white border border-slate-200 rounded-xl p-6">
@@ -255,75 +247,29 @@ export default function MarketInsightsPage() {
             </div>
           </section>
 
-          {/* Neighborhood Forecasts */}
+          {/* Downtown by ZIP */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
             <div className="flex items-center mb-6">
               <BarChart3 className="h-8 w-8 text-blue-600 mr-3" />
               <h2 className="text-3xl font-bold text-slate-900">
-                2026 Neighborhood Outlook
+                Downtown Condos by ZIP Code
               </h2>
             </div>
+            <p className="text-slate-600 mb-6">
+              Condos and townhomes, {downtownCondoZips.period}. This site does not forecast
+              prices; these are recorded sales. Source: {downtownCondoZips.source}.
+            </p>
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-white rounded-xl p-6 border border-slate-200">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-slate-900">Henderson</h3>
-                  <span className="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-semibold">
-                    Strong Buy
-                  </span>
+              {downtownCondoZips.rows.map((r) => (
+                <div key={r.zip} className="bg-white rounded-xl p-6 border border-slate-200">
+                  <h3 className="font-bold text-slate-900 mb-2">{r.label}</h3>
+                  <p className="text-slate-600 text-sm mb-3">{r.note}</p>
+                  <div className="text-sm text-slate-700">
+                    {r.sold} sold · average {formatUsd(r.averagePrice)} · {r.averageDays} days on
+                    market · {r.activeNov} for sale in November 2026
+                  </div>
                 </div>
-                <p className="text-slate-600 text-sm mb-3">
-                  Tech corridor growth, safety rankings, and quality of life driving consistent demand.
-                  Expect continued 4-6% appreciation.
-                </p>
-                <div className="text-sm text-slate-500">
-                  Hot areas: Inspirada, MacDonald Highlands, Green Valley Ranch
-                </div>
-              </div>
-              <div className="bg-white rounded-xl p-6 border border-slate-200">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-slate-900">Summerlin</h3>
-                  <span className="bg-green-100 text-green-700 px-2 py-1 rounded text-xs font-semibold">
-                    Strong Buy
-                  </span>
-                </div>
-                <p className="text-slate-600 text-sm mb-3">
-                  Red Rock views, Downtown Summerlin, and nearby public schools maintain premium positioning.
-                  Limited new inventory keeps values strong.
-                </p>
-                <div className="text-sm text-slate-500">
-                  Hot areas: The Ridges, Regency at Summerlin, Paseos
-                </div>
-              </div>
-              <div className="bg-white rounded-xl p-6 border border-slate-200">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-slate-900">North Las Vegas</h3>
-                  <span className="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-semibold">
-                    Value Play
-                  </span>
-                </div>
-                <p className="text-slate-600 text-sm mb-3">
-                  Best affordability in the valley. Infrastructure investment and new retail
-                  improving area. First-time buyer sweet spot.
-                </p>
-                <div className="text-sm text-slate-500">
-                  Hot areas: Aliante, Elkhorn, Valley Vista
-                </div>
-              </div>
-              <div className="bg-white rounded-xl p-6 border border-slate-200">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-bold text-slate-900">Southwest (Mountains Edge)</h3>
-                  <span className="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs font-semibold">
-                    Steady Growth
-                  </span>
-                </div>
-                <p className="text-slate-600 text-sm mb-3">
-                  Community with the valley's largest park. New construction
-                  competing with resales. Solid appreciation.
-                </p>
-                <div className="text-sm text-slate-500">
-                  Hot areas: Exploration Peak, Southern Highlands adjacent
-                </div>
-              </div>
+              ))}
             </div>
           </section>
 
@@ -436,7 +382,7 @@ export default function MarketInsightsPage() {
             </div>
           </section>
         </div>
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: December 26, 2026</div>
       </main>
       <RealScoutListings />
       <Footer />

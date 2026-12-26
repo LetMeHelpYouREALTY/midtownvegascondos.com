@@ -10,7 +10,7 @@ import PageHero from "@/components/sections/PageHero";
 export const metadata: Metadata = withPageHeroMetadata("/neighborhoods/centennial-hills", {
   title: "Centennial Hills Homes for Sale | Las Vegas Homes",
   description:
-    "Find Centennial Hills homes with Dr. Jan Duffy, who specializes in this established northwest community. Median price $495K. Call (702) 500-1980.",
+    "Find Centennial Hills homes with Dr. Jan Duffy, who specializes in this northwest Las Vegas community. Call (702) 500-1980.",
   keywords: [
     "Berkshire Hathaway HomeServices Centennial Hills",
     "Centennial Hills homes for sale",
@@ -142,10 +142,8 @@ export default function CentennialHillsPage() {
                     <h4 className="font-bold text-slate-900 text-lg">Established Family Community</h4>
                   </div>
                   <p className="text-slate-600">
-                    Centennial Hills has matured into a true community where neighbors know each other
-                    and families put down roots. The area features multiple established parks including
-                    the popular Centennial Hills Park, community events throughout the year, and the
-                    kind of neighborhood stability that creates lifelong friendships and strong property values.
+                    Centennial Hills has mature landscaping and several parks, including Centennial Hills
+                    Park, plus community events throughout the year.
                   </p>
                 </div>
                 <div className="bg-slate-50 p-6 rounded-xl">
@@ -282,7 +280,7 @@ export default function CentennialHillsPage() {
                 partnering with agents who understand the community's evolution and can identify
                 properties that represent genuine value. Dr. Jan Duffy helps buyers look beyond
                 surface features to evaluate factors that matter long-term: construction quality,
-                lot positioning, HOA health, and school quality. That expertise translates into
+                lot positioning, HOA health, and zoned school names (check with CCSD). That expertise translates into
                 better purchase decisions and stronger long-term investments.
               </p>
             </div>

@@ -22,7 +22,7 @@ import PageHero from "@/components/sections/PageHero";
 export const metadata: Metadata = withPageHeroMetadata("/buyers/luxury-homes-las-vegas", {
   title: "Luxury Homes Las Vegas",
   description:
-    "Las Vegas luxury real estate from $1.2M to $10M+. Guard-gated estates, Strip penthouses, and custom homes. Dr. Jan Duffy provides discrete, expert representation. Call (702) 500-1980.",
+    "Las Vegas luxury real estate: guard-gated estates, Strip and downtown high-rise penthouses, and custom homes. Dr. Jan Duffy provides discreet, expert representation. Call (702) 500-1980.",
   keywords: [
     "luxury homes Las Vegas",
     "The Ridges Las Vegas",
@@ -42,7 +42,7 @@ const faqSchema = {
       name: "What is the luxury home market like in Las Vegas?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Las Vegas luxury ($1M+) has appreciated 161% since 2015, making it #4 nationally for luxury growth. The December 2025 luxury median is $1.45M. Cash buyers represent approximately 60% of luxury transactions.",
+        text: "There are few $1M+ sales in any one community each month, so ask for the community's own recent sales. For context, the Las Vegas Valley single-family median was $476,000 in November 2026 and 26.7% of buyers paid cash (Source: Las Vegas REALTORS®).",
       },
     },
     {
@@ -50,7 +50,7 @@ const faqSchema = {
       name: "What are the most exclusive luxury communities in Las Vegas?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The Ridges in Summerlin ($1.5M-$10M+) is the valley's most prestigious address. MacDonald Highlands and Ascaya in Henderson ($2M-$15M) offer Strip views. For high-rise luxury, Waldorf Astoria, Veer Towers, and Panorama Towers dominate the Strip corridor.",
+        text: "The Ridges in Summerlin is a guard-gated custom-home community. MacDonald Highlands and Ascaya in Henderson are hillside communities with Strip views. For high-rise luxury, Waldorf Astoria, Veer Towers, and Panorama Towers dominate the Strip corridor.",
       },
     },
     {
@@ -80,7 +80,7 @@ export default function LuxuryHomesPage() {
       >
         <div className="inline-flex items-center bg-slate-900 text-white px-4 py-2 rounded-full text-sm font-semibold mb-6">
               <Star className="h-4 w-4 mr-2" />
-              $1.2M - $10M+
+              Private previews by appointment
             </div>
             
             
@@ -101,26 +101,21 @@ export default function LuxuryHomesPage() {
               Las Vegas Luxury Market Performance
             </h2>
             <div className="grid md:grid-cols-4 gap-6 mb-8">
-              <div className="text-center">
-                <div className="text-4xl font-bold text-amber-400 mb-2">+161%</div>
-                <div className="text-slate-300 text-sm">Appreciation Since 2015</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-amber-400 mb-2">#4</div>
-                <div className="text-slate-300 text-sm">National Luxury Growth</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-amber-400 mb-2">$1.45M</div>
-                <div className="text-slate-300 text-sm">Luxury Median (Dec 2025)</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-amber-400 mb-2">60%</div>
-                <div className="text-slate-300 text-sm">Cash Transactions</div>
-              </div>
+              {[
+                { value: "$476,000", label: "Valley single-family median, Nov 2026" },
+                { value: "-2.7%", label: "Change from a year earlier" },
+                { value: "26.7%", label: "Share of sales paid in cash" },
+                { value: "~7 mo", label: "Single-family supply (5 a year ago)" },
+              ].map(({ value, label }) => (
+                <div key={label} className="text-center">
+                  <div className="text-4xl font-bold text-amber-400 mb-2">{value}</div>
+                  <div className="text-slate-300 text-sm">{label}</div>
+                </div>
+              ))}
             </div>
             <p className="text-center text-slate-300">
-              Las Vegas luxury real estate continues to outperform national averages, driven by
-              California migration, favorable tax environment, and world-class amenities.
+              Valley-wide context for November 2026 from Las Vegas REALTORS®. Luxury sales are
+              few in any one community, so Dr. Jan pulls the community&apos;s own recent sales.
             </p>
           </section>
 
@@ -138,7 +133,7 @@ export default function LuxuryHomesPage() {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-2xl font-bold text-slate-900">$1.5M - $10M+</span>
+                    <span className="text-lg font-bold text-slate-900">Recent sales on request</span>
                     <span className="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-semibold">
                       Guard-Gated
                     </span>
@@ -182,7 +177,7 @@ export default function LuxuryHomesPage() {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-2xl font-bold text-slate-900">$2M - $15M+</span>
+                    <span className="text-lg font-bold text-slate-900">Recent sales on request</span>
                     <span className="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-xs font-semibold">
                       Strip Views
                     </span>
@@ -206,7 +201,7 @@ export default function LuxuryHomesPage() {
                     </li>
                     <li className="flex items-center text-sm text-slate-700">
                       <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                      Henderson safety & schools
+                      Henderson city services and parks
                     </li>
                   </ul>
                   <Link
@@ -226,7 +221,7 @@ export default function LuxuryHomesPage() {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-2xl font-bold text-slate-900">$1M - $15M+</span>
+                    <span className="text-lg font-bold text-slate-900">Recent sales on request</span>
                     <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold">
                       Full Service
                     </span>
@@ -270,7 +265,7 @@ export default function LuxuryHomesPage() {
                 </div>
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-2xl font-bold text-slate-900">$750K - $3M+</span>
+                    <span className="text-lg font-bold text-slate-900">Recent sales on request</span>
                     <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
                       Golf Community
                     </span>
@@ -396,7 +391,7 @@ export default function LuxuryHomesPage() {
             </div>
           </section>
         </div>
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: December 26, 2026</div>
       </main>
       <RealScoutListings />
       <Footer />

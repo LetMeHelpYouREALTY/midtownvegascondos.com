@@ -63,19 +63,19 @@ export default function MoveUpSellerPage() {
             </h2>
             <div className="grid md:grid-cols-3 gap-6 mb-8">
               <div className="text-center bg-white/10 rounded-xl p-6">
-                <div className="text-4xl font-bold mb-2">$100K-$250K+</div>
-                <div className="text-green-100">Typical Equity Gain</div>
-                <div className="text-sm text-green-200 mt-2">For 2015-2021 purchases</div>
+                <div className="text-4xl font-bold mb-2">$476,000</div>
+                <div className="text-green-100">Valley single-family median</div>
+                <div className="text-sm text-green-200 mt-2">Nov 2026 · Las Vegas REALTORS®</div>
               </div>
               <div className="text-center bg-white/10 rounded-xl p-6">
-                <div className="text-4xl font-bold mb-2">4 Months</div>
-                <div className="text-green-100">Current Inventory</div>
-                <div className="text-sm text-green-200 mt-2">Your purchase is easier</div>
+                <div className="text-4xl font-bold mb-2">~7 Months</div>
+                <div className="text-green-100">Single-family supply</div>
+                <div className="text-sm text-green-200 mt-2">Nov 2026, up from 5 · Las Vegas REALTORS®</div>
               </div>
               <div className="text-center bg-white/10 rounded-xl p-6">
-                <div className="text-4xl font-bold mb-2">28 Days</div>
-                <div className="text-green-100">Avg. Days to Sell</div>
-                <div className="text-sm text-green-200 mt-2">Priced-right homes</div>
+                <div className="text-4xl font-bold mb-2">69.2%</div>
+                <div className="text-green-100">Homes sold within 60 days</div>
+                <div className="text-sm text-green-200 mt-2">Nov 2026 · Las Vegas REALTORS®</div>
               </div>
             </div>
             <p className="text-center text-green-100 text-lg">
@@ -99,8 +99,8 @@ export default function MoveUpSellerPage() {
                 <div className="flex-grow">
                   <h3 className="font-bold text-slate-900 mb-1">Centennial Hills → Summerlin</h3>
                   <p className="text-slate-600 text-sm">
-                    Upgrade from $450K starter to $650K+ in Downtown Summerlin area. Better schools,
-                    walkable amenities, Red Rock views.
+                    Move closer to Downtown Summerlin&apos;s shops and dining, trails and Red Rock
+                    Canyon. Check school zoning for any address with CCSD.
                   </p>
                 </div>
                 <ArrowRight className="h-6 w-6 text-blue-600 flex-shrink-0 ml-4" />
@@ -115,8 +115,8 @@ export default function MoveUpSellerPage() {
                 <div className="flex-grow">
                   <h3 className="font-bold text-slate-900 mb-1">Green Valley → MacDonald Ranch</h3>
                   <p className="text-slate-600 text-sm">
-                    Move from established Green Valley ($520K) to luxury Henderson ($800K+).
-                    Larger lots, custom features, mountain views.
+                    Move from Green Valley&apos;s mature landscaping to newer Henderson hillside
+                    homes with larger lots, custom features and mountain views.
                   </p>
                 </div>
                 <ArrowRight className="h-6 w-6 text-green-600 flex-shrink-0 ml-4" />
@@ -131,8 +131,8 @@ export default function MoveUpSellerPage() {
                 <div className="flex-grow">
                   <h3 className="font-bold text-slate-900 mb-1">Inspirada → Southern Highlands</h3>
                   <p className="text-slate-600 text-sm">
-                    Graduate from master-planned ($525K) to golf community luxury ($750K+).
-                    Country club lifestyle, guard-gated options.
+                    Move from a newer master-planned community to a golf community with
+                    country club amenities and guard-gated sections.
                   </p>
                 </div>
                 <ArrowRight className="h-6 w-6 text-purple-600 flex-shrink-0 ml-4" />
@@ -337,7 +337,7 @@ export default function MoveUpSellerPage() {
               {[
                 {
                   q: "How much equity do I need to move up?",
-                  a: "Most move-up buyers have 20-40% equity in their current home. If you purchased between 2015-2021, Las Vegas appreciation means you likely have $100,000-$250,000+ in equity. Dr. Jan provides free equity analysis to show exactly what you have to work with.",
+                  a: "It depends on what you paid, what you owe and what your home would sell for today. Dr. Jan provides a free equity analysis based on recent sales near you, so you know exactly what you have to work with.",
                 },
                 {
                   q: "What if I can't find a new home before selling?",
@@ -349,7 +349,7 @@ export default function MoveUpSellerPage() {
                 },
                 {
                   q: "How do schools factor into a move-up decision?",
-                  a: "Schools significantly impact both your quality of life and resale value. Moving to better school zones (like Summerlin's Palo Verde High School district or Henderson's Coronado) often justifies higher prices through appreciation and demand.",
+                  a: "If schools matter to you, look up the zoned schools for each address with CCSD before you buy, for example Palo Verde High School in Summerlin or Coronado High School in Henderson. Zoning can change, so confirm it for the specific address.",
                 },
                 {
                   q: "What are the tax implications of selling and buying?",
@@ -390,7 +390,7 @@ export default function MoveUpSellerPage() {
             </div>
           </section>
         </div>
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: December 26, 2026</div>
       </main>
       <RealScoutListings />
       <Footer />

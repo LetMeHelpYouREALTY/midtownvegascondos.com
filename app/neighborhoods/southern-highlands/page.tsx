@@ -14,9 +14,9 @@ const PATH = "/neighborhoods/southern-highlands";
 
 const faqs = [
   {
-    question: "What are current Southern Highlands home prices in 2026?",
+    question: "What are Southern Highlands homes selling for?",
     answer:
-      "As of mid-2026, Southern Highlands median listing prices have been reported near the mid-$700Ks, with median sold prices often closer to the low-to-mid $600Ks depending on section and month. Call Dr. Jan Duffy at (702) 500-1980 for live comps before you write an offer.",
+      "From December 2025 through November 2026, 264 homes sold in Southern Highlands for an average of about $1,070,000; a few large estate sales pull that average up. In November 2026 alone, the median sale was $637,500 across 10 sales, and 119 homes were for sale. Source: Rechat market data. Call Dr. Jan Duffy at (702) 500-1980 for recent sales in the section you like.",
   },
   {
     question: "Does Southern Highlands have gated sections?",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   ...withPageHeroMetadata(PATH, {
     title: "Southern Highlands Homes for Sale | Las Vegas Golf Community | Dr. Jan Duffy",
     description:
-      "Southern Highlands Las Vegas homes for sale — golf-course estates, gated sections, and southwest valley access. Median listings near mid-$700Ks (mid-2026). Call Dr. Jan Duffy at (702) 500-1980.",
+      "Southern Highlands Las Vegas homes for sale — golf-course estates, gated sections, and southwest valley access. 12 months of Rechat sales data. Call Dr. Jan Duffy at (702) 500-1980.",
     keywords: [
       "Southern Highlands homes for sale",
       "Southern Highlands Las Vegas",
@@ -78,8 +78,8 @@ export default function SouthernHighlandsPage() {
         priority
       >
         <p data-community-summary className="text-lg text-white/85 max-w-3xl mx-auto">
-          ~2,200-acre master plan centered on Southern Highlands Golf Club. Mid-2026 listings often
-          cluster in the mid-$700Ks; sold prices vary by section — confirm live numbers before you tour.
+          Master plan centered on Southern Highlands Golf Club. 264 homes sold here in the 12
+          months through November 2026 (Rechat market data); prices vary a lot by section.
         </p>
       </PageHero>
       <main className="pb-16">
@@ -100,28 +100,28 @@ export default function SouthernHighlandsPage() {
 
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
             <h2 className="text-2xl font-bold mb-8 text-center">
-              Southern Highlands market snapshot | mid-2026
+              Southern Highlands home sales, Dec 2025 – Nov 2026
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="text-center">
-                <div className="text-3xl font-bold text-blue-400 mb-1">~$769K</div>
-                <div className="text-slate-300 text-sm">Recent median list*</div>
+                <div className="text-3xl font-bold text-blue-400 mb-1">264</div>
+                <div className="text-slate-300 text-sm">Homes sold (12 months)</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-1">~$639K</div>
-                <div className="text-slate-300 text-sm">Recent median sold*</div>
+                <div className="text-3xl font-bold text-green-400 mb-1">$637,500</div>
+                <div className="text-slate-300 text-sm">Median sale, November 2026 (10 sales)</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold mb-1">~52 days</div>
-                <div className="text-slate-300 text-sm">Median days on market*</div>
+                <div className="text-3xl font-bold mb-1">34 days</div>
+                <div className="text-slate-300 text-sm">Average days on market (12 months)</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-amber-400 mb-1">162</div>
-                <div className="text-slate-300 text-sm">Active listings (May 2026)*</div>
+                <div className="text-3xl font-bold text-amber-400 mb-1">119</div>
+                <div className="text-slate-300 text-sm">For sale, November 2026</div>
               </div>
             </div>
             <p className="text-center text-slate-400 text-xs mt-6">
-              *Public market snapshots change weekly. Call {agentInfo.phone} for MLS-verified comps.
+              Source: Rechat market data, all residential, December 2025 – November 2026. Call {agentInfo.phone} for recent sales by section.
             </p>
           </section>
 

@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Phone,
   TrendingUp,
-  TrendingDown,
   Home as HomeIcon,
   Calendar,
   DollarSign,
@@ -16,11 +15,19 @@ import {
 import type { Metadata } from "next";
 import { withPageHeroMetadata } from "@/lib/image-seo";
 import PageHero from "@/components/sections/PageHero";
+import {
+  cityCondoNov2026,
+  downtownCondoZips,
+  formatUsd,
+  LAST_UPDATED,
+  mortgageRate,
+  valleyNov2026,
+} from "@/lib/market-data";
 
 export const metadata: Metadata = withPageHeroMetadata("/market-update", {
-  title: "Las Vegas Market Update | January 2026",
+  title: "Downtown Las Vegas Condo Market Update | November 2026",
   description:
-    "Weekly Las Vegas real estate market update. Get the latest stats, notable sales, and expert analysis from Dr. Jan Duffy. Call (702) 500-1980.",
+    "November 2026 market update for downtown Las Vegas condos: Las Vegas REALTORS® valley figures, Rechat ZIP-code sales and the latest mortgage rate. Call (702) 500-1980.",
   keywords: [
     "Berkshire Hathaway HomeServices Las Vegas market update",
     "Las Vegas real estate market",
@@ -33,11 +40,11 @@ export const metadata: Metadata = withPageHeroMetadata("/market-update", {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "NewsArticle",
-  headline: "Las Vegas Real Estate Market Update - Week of January 20, 2026",
+  headline: "Downtown Las Vegas Condo Market Update - November 2026",
   description:
-    "Weekly market analysis from Berkshire Hathaway HomeServices Nevada Properties covering Las Vegas Valley real estate trends, statistics, and expert insights.",
-  datePublished: "2026-01-20",
-  dateModified: "2026-01-24",
+    "November 2026 Las Vegas Valley and downtown Las Vegas condo figures with sources: Las Vegas REALTORS®, Rechat market data and Freddie Mac.",
+  datePublished: "2026-12-26",
+  dateModified: "2026-12-26",
   author: {
     "@type": "Person",
     name: "Dr. Jan Duffy",
@@ -67,10 +74,10 @@ export default function MarketUpdatePage() {
         pagePath="/market-update"
         title="Las Vegas Market Update"
       >
-        <p className="text-xl md:text-2xl text-white/85 mb-8 max-w-3xl mx-auto">Your weekly insider report on Las Vegas Valley real estate from <strong>Dr. Jan Duffy, REALTOR®</strong></p>
+        <p className="text-xl md:text-2xl text-white/85 mb-8 max-w-3xl mx-auto">What the November 2026 numbers say about downtown condos, from <strong>Dr. Jan Duffy, REALTOR®</strong></p>
         <div className="inline-flex items-center bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-6">
               <Calendar className="h-4 w-4 mr-2" />
-              Week of January 20, 2026
+              November 2026 figures · updated {LAST_UPDATED}
             </div>
             
             
@@ -83,105 +90,64 @@ export default function MarketUpdatePage() {
 
           {/* Key Statistics */}
           <section className="mb-16 max-w-5xl mx-auto">
-            <h2 className="text-2xl font-bold text-slate-900 mb-8 text-center">
-              5 Key Statistics This Week
+            <h2 className="text-2xl font-bold text-slate-900 mb-2 text-center">
+              5 Numbers for November 2026
             </h2>
+            <p className="text-center text-slate-500 text-sm mb-8">Each figure shows its source.</p>
             <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-              {/* Stat 1 */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 text-center">
-                <div className="flex items-center justify-center mb-3">
-                  <DollarSign className="h-6 w-6 text-blue-600" />
+              {[
+                {
+                  icon: DollarSign,
+                  value: valleyNov2026.condoMedian,
+                  label: "Valley condo median",
+                  note: `${valleyNov2026.condoChange} · Las Vegas REALTORS®`,
+                },
+                {
+                  icon: HomeIcon,
+                  value: valleyNov2026.condosWithoutOffers,
+                  label: "Valley condos without offers",
+                  note: `${valleyNov2026.condosWithoutOffersChange} · Las Vegas REALTORS®`,
+                },
+                {
+                  icon: Clock,
+                  value: valleyNov2026.condosSoldWithin60Days,
+                  label: "Valley condos sold within 60 days",
+                  note: "Las Vegas REALTORS®",
+                },
+                {
+                  icon: BarChart3,
+                  value: cityCondoNov2026.medianPriceFormatted,
+                  label: "City of Las Vegas condo median",
+                  note: `${cityCondoNov2026.changeYoY} · Rechat market data`,
+                },
+                {
+                  icon: TrendingUp,
+                  value: mortgageRate.thirtyYear,
+                  label: "30-year fixed rate",
+                  note: `Freddie Mac, ${mortgageRate.week}`,
+                },
+              ].map(({ icon: Icon, value, label, note }) => (
+                <div key={label} className="bg-white border border-slate-200 rounded-xl p-6 text-center">
+                  <div className="flex items-center justify-center mb-3">
+                    <Icon className="h-6 w-6 text-blue-600" aria-hidden />
+                  </div>
+                  <div className="text-2xl font-bold text-slate-900 mb-1">{value}</div>
+                  <div className="text-sm text-slate-600">{label}</div>
+                  <div className="text-xs text-slate-500 mt-2">{note}</div>
                 </div>
-                <div className="text-3xl font-bold text-slate-900 mb-1">$452,500</div>
-                <div className="text-sm text-slate-500 mb-2">Median Sale Price</div>
-                <div className="flex items-center justify-center text-green-600 text-sm font-medium">
-                  <TrendingUp className="h-4 w-4 mr-1" />
-                  +1.2% vs last week
-                </div>
-              </div>
-
-              {/* Stat 2 */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 text-center">
-                <div className="flex items-center justify-center mb-3">
-                  <HomeIcon className="h-6 w-6 text-blue-600" />
-                </div>
-                <div className="text-3xl font-bold text-slate-900 mb-1">847</div>
-                <div className="text-sm text-slate-500 mb-2">Homes Sold</div>
-                <div className="flex items-center justify-center text-green-600 text-sm font-medium">
-                  <TrendingUp className="h-4 w-4 mr-1" />
-                  +8.3% vs last week
-                </div>
-              </div>
-
-              {/* Stat 3 */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 text-center">
-                <div className="flex items-center justify-center mb-3">
-                  <BarChart3 className="h-6 w-6 text-blue-600" />
-                </div>
-                <div className="text-3xl font-bold text-slate-900 mb-1">4,892</div>
-                <div className="text-sm text-slate-500 mb-2">Active Listings</div>
-                <div className="flex items-center justify-center text-red-600 text-sm font-medium">
-                  <TrendingDown className="h-4 w-4 mr-1" />
-                  -2.1% vs last week
-                </div>
-              </div>
-
-              {/* Stat 4 */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 text-center">
-                <div className="flex items-center justify-center mb-3">
-                  <Clock className="h-6 w-6 text-blue-600" />
-                </div>
-                <div className="text-3xl font-bold text-slate-900 mb-1">26</div>
-                <div className="text-sm text-slate-500 mb-2">Avg. Days on Market</div>
-                <div className="flex items-center justify-center text-green-600 text-sm font-medium">
-                  <TrendingDown className="h-4 w-4 mr-1" />
-                  -2 days vs last week
-                </div>
-              </div>
-
-              {/* Stat 5 */}
-              <div className="bg-white border border-slate-200 rounded-xl p-6 text-center">
-                <div className="flex items-center justify-center mb-3">
-                  <TrendingUp className="h-6 w-6 text-blue-600" />
-                </div>
-                <div className="text-3xl font-bold text-slate-900 mb-1">98.2%</div>
-                <div className="text-sm text-slate-500 mb-2">List-to-Sale Ratio</div>
-                <div className="flex items-center justify-center text-green-600 text-sm font-medium">
-                  <TrendingUp className="h-4 w-4 mr-1" />
-                  +0.4% vs last week
-                </div>
-              </div>
+              ))}
             </div>
+            <p className="text-center text-xs text-slate-500 mt-6 max-w-3xl mx-auto">
+              Single-family homes, same month: median {valleyNov2026.singleFamilyMedian} (
+              {valleyNov2026.singleFamilyChange}), {valleyNov2026.singleFamilySold} sold, supply of{" "}
+              {valleyNov2026.monthsSupply}, {valleyNov2026.cashShare} cash. {valleyNov2026.label}.
+            </p>
           </section>
 
-          {/* Notable Sale */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6">Notable Sale of the Week</h2>
-            <div className="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-8">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between">
-                <div>
-                  <div className="text-blue-400 text-sm font-semibold mb-2">THE RIDGES, SUMMERLIN</div>
-                  <h3 className="text-2xl md:text-3xl font-bold mb-2">$4.2 Million | Custom Estate</h3>
-                  <p className="text-slate-300 mb-4 md:mb-0">
-                    6 Bed | 7 Bath | 8,400 SF | Strip & Mountain Views
-                  </p>
-                </div>
-                <div className="text-right">
-                  <div className="text-4xl font-bold text-green-400">12 Days</div>
-                  <div className="text-slate-400">On Market</div>
-                </div>
-              </div>
-              <div className="mt-6 pt-6 border-t border-slate-700">
-                <p className="text-slate-300">
-                  <strong className="text-white">Why it matters:</strong> This sale demonstrates
-                  continued strength in the luxury market. The property sold at 97% of asking price
-                  after just 12 days—well below the luxury segment's 67-day average. California
-                  relocators continue to drive demand for premium properties in guard-gated communities.
-                </p>
-              </div>
-            </div>
-          </section>
-
+          <p className="max-w-4xl mx-auto mb-4 text-sm text-slate-500">
+            The commentary below is from January 2026. The figures in it are from that time and are
+            not current; the November 2026 figures are above.
+          </p>
           {/* Expert Analysis */}
           <section className="mb-16 max-w-4xl mx-auto">
             <h2 className="text-2xl font-bold text-slate-900 mb-6">Dr. Jan Duffy's Expert Analysis</h2>
@@ -240,22 +206,22 @@ export default function MarketUpdatePage() {
                   <li className="flex items-start">
                     <ArrowRight className="h-5 w-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
                     <span>
-                      <strong>Get pre-approved now.</strong> With homes selling in 26 days average,
-                      you need to be ready to make offers immediately.
+                      <strong>Get pre-approved early.</strong> Ask your lender whether the building
+                      you like is approved for your loan type; some condo buildings are not.
                     </span>
                   </li>
                   <li className="flex items-start">
                     <ArrowRight className="h-5 w-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
                     <span>
-                      <strong>Expect to pay close to asking.</strong> The 98.2% list-to-sale ratio
-                      means significant discounts are rare in this market.
+                      <strong>Use the extra supply.</strong> Valley-wide, {valleyNov2026.condosWithoutOffers} condos had
+                      no offers in November 2026, {valleyNov2026.condosWithoutOffersChange} from a year earlier (Las Vegas REALTORS®).
                     </span>
                   </li>
                   <li className="flex items-start">
                     <ArrowRight className="h-5 w-5 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
                     <span>
-                      <strong>Consider acting before spring.</strong> Declining inventory suggests
-                      more competition ahead. January/February can offer less crowded conditions.
+                      <strong>Budget for the rate.</strong> The 30-year fixed averaged {mortgageRate.thirtyYear} the{" "}
+                      {mortgageRate.week}, up from {mortgageRate.yearAgo} a year earlier (Freddie Mac).
                     </span>
                   </li>
                   <li className="flex items-start">
@@ -310,56 +276,32 @@ export default function MarketUpdatePage() {
             </div>
           </section>
 
-          {/* Market by Area */}
+          {/* Downtown by ZIP */}
           <section className="mb-16 max-w-5xl mx-auto">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6">This Week by Area</h2>
+            <h2 className="text-2xl font-bold text-slate-900 mb-2">Downtown Condos by ZIP Code</h2>
+            <p className="text-slate-600 text-sm mb-6">
+              Condos and townhomes, {downtownCondoZips.period}, 12-month totals. Source:{" "}
+              {downtownCondoZips.source}.
+            </p>
             <div className="overflow-x-auto">
               <table className="w-full bg-white border border-slate-200 rounded-xl overflow-hidden">
                 <thead className="bg-slate-50">
                   <tr>
                     <th className="px-6 py-4 text-left text-sm font-semibold text-slate-900">Area</th>
-                    <th className="px-6 py-4 text-right text-sm font-semibold text-slate-900">Median Price</th>
-                    <th className="px-6 py-4 text-right text-sm font-semibold text-slate-900">Week Δ</th>
-                    <th className="px-6 py-4 text-right text-sm font-semibold text-slate-900">Homes Sold</th>
-                    <th className="px-6 py-4 text-right text-sm font-semibold text-slate-900">Avg. DOM</th>
+                    <th className="px-6 py-4 text-right text-sm font-semibold text-slate-900">Average sale</th>
+                    <th className="px-6 py-4 text-right text-sm font-semibold text-slate-900">Homes sold</th>
+                    <th className="px-6 py-4 text-right text-sm font-semibold text-slate-900">Avg. days on market</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
-                  <tr>
-                    <td className="px-6 py-4 font-medium text-slate-900">Summerlin</td>
-                    <td className="px-6 py-4 text-right">$628,000</td>
-                    <td className="px-6 py-4 text-right text-green-600">+1.8%</td>
-                    <td className="px-6 py-4 text-right">142</td>
-                    <td className="px-6 py-4 text-right">21 days</td>
-                  </tr>
-                  <tr>
-                    <td className="px-6 py-4 font-medium text-slate-900">Henderson</td>
-                    <td className="px-6 py-4 text-right">$487,500</td>
-                    <td className="px-6 py-4 text-right text-green-600">+1.1%</td>
-                    <td className="px-6 py-4 text-right">198</td>
-                    <td className="px-6 py-4 text-right">23 days</td>
-                  </tr>
-                  <tr>
-                    <td className="px-6 py-4 font-medium text-slate-900">Las Vegas (Central)</td>
-                    <td className="px-6 py-4 text-right">$425,000</td>
-                    <td className="px-6 py-4 text-right text-green-600">+0.8%</td>
-                    <td className="px-6 py-4 text-right">287</td>
-                    <td className="px-6 py-4 text-right">28 days</td>
-                  </tr>
-                  <tr>
-                    <td className="px-6 py-4 font-medium text-slate-900">North Las Vegas</td>
-                    <td className="px-6 py-4 text-right">$387,000</td>
-                    <td className="px-6 py-4 text-right text-green-600">+0.5%</td>
-                    <td className="px-6 py-4 text-right">156</td>
-                    <td className="px-6 py-4 text-right">31 days</td>
-                  </tr>
-                  <tr>
-                    <td className="px-6 py-4 font-medium text-slate-900">Southwest (Mountains Edge)</td>
-                    <td className="px-6 py-4 text-right">$478,000</td>
-                    <td className="px-6 py-4 text-right text-green-600">+1.3%</td>
-                    <td className="px-6 py-4 text-right">64</td>
-                    <td className="px-6 py-4 text-right">26 days</td>
-                  </tr>
+                  {downtownCondoZips.rows.map((r) => (
+                    <tr key={r.zip}>
+                      <td className="px-6 py-4 font-medium text-slate-900">{r.label}</td>
+                      <td className="px-6 py-4 text-right">{formatUsd(r.averagePrice)}</td>
+                      <td className="px-6 py-4 text-right">{r.sold}</td>
+                      <td className="px-6 py-4 text-right">{r.averageDays} days</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -416,7 +358,7 @@ export default function MarketUpdatePage() {
           </section>
         </div>
         <div className="text-center text-sm text-slate-500 mt-12">
-          Last Updated: January 24, 2026 | Data Source: Las Vegas REALTORS® MLS
+          Last Updated: {LAST_UPDATED} | Sources: Las Vegas REALTORS® (November 2026), Rechat market data, Freddie Mac PMMS
         </div>
       </main>
       <RealScoutListings />

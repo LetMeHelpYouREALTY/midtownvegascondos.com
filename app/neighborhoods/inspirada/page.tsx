@@ -331,9 +331,8 @@ export default function InspiradaPage() {
                   How are the schools in Inspirada?
                 </h3>
                 <p className="text-slate-600">
-                  Inspirada is served by highly-rated Henderson schools including newer facilities
-                  built specifically for the growing community. The area attracts families specifically
-                  for its educational options and parks.
+                  Inspirada is in the Clark County School District, with newer school buildings nearby.
+                  Check school zoning for any address with CCSD.
                 </p>
               </div>
               <div className="bg-white border border-slate-200 rounded-lg p-6">

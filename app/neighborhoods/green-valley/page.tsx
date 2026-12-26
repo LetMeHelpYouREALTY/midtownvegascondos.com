@@ -108,7 +108,7 @@ export default function GreenValleyPage() {
           <section className="mb-16 max-w-5xl mx-auto">
             <div className="prose prose-lg max-w-none text-slate-700">
               <h2 className="text-3xl font-bold text-slate-900 mb-6">
-                Green Valley: Where Henderson Families Have Thrived for 35+ Years
+                Green Valley: Mature Landscaping, Parks and Golf in Henderson
               </h2>
               <p>
                 <strong>Green Valley</strong> holds a special place in Henderson's history as the city's

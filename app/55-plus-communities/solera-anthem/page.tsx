@@ -21,7 +21,7 @@ import PageHero from "@/components/sections/PageHero";
 export const metadata: Metadata = withPageHeroMetadata("/55-plus-communities/solera-anthem", {
   title: "Solera at Anthem Homes for Sale | Intimate Guard-Gated 55+ Henderson | Dr. Jan Duffy",
   description:
-    "Solera at Anthem - intimate guard-gated 55+ community in Henderson. Homes from $380K-$650K. Lower HOA fees, close-knit atmosphere. Dr. Jan Duffy. Call (702) 500-1980.",
+    "Solera at Anthem - intimate guard-gated 55+ community in Henderson. Guard-gated entry, smaller community, close-knit atmosphere. Dr. Jan Duffy. Call (702) 500-1980.",
   keywords: [
     "Solera at Anthem homes for sale",
     "Solera Anthem Henderson",
@@ -33,7 +33,7 @@ export const metadata: Metadata = withPageHeroMetadata("/55-plus-communities/sol
   openGraph: {
     title: "Solera at Anthem - Intimate Guard-Gated 55+ in Henderson",
     description:
-      "Close-knit community with guard-gated security. Lower HOA fees, Henderson safety. From $380K. Dr. Jan Duffy.",
+      "Close-knit 55+ community in Henderson with a guard-gated entry. Dr. Jan Duffy.",
     type: "website",
   },
 });
@@ -94,16 +94,12 @@ export default function SoleraAnthemPage() {
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="text-center">
-                <div className="text-3xl font-bold text-teal-400 mb-1">
-                  $380K-$650K
-                </div>
-                <div className="text-slate-300 text-sm">Price Range</div>
+                <div className="text-3xl font-bold text-teal-400 mb-1">Recent sales</div>
+                <div className="text-slate-300 text-sm">Ask for this month&apos;s closed sales</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-teal-400 mb-1">
-                  $170-$210
-                </div>
-                <div className="text-slate-300 text-sm">Monthly HOA</div>
+                <div className="text-3xl font-bold text-teal-400 mb-1">HOA docs</div>
+                <div className="text-slate-300 text-sm">Monthly dues: from the resale package</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold mb-1">1,200+</div>
@@ -250,12 +246,11 @@ export default function SoleraAnthemPage() {
                   <Shield className="h-6 w-6 text-teal-600 mr-3 flex-shrink-0" />
                   <div>
                     <h3 className="font-bold text-slate-900 mb-2">
-                      Top Safety Rankings
+                      Guard-Gated Entry
                     </h3>
                     <p className="text-slate-600 text-sm">
-                      Henderson Police publish a 90-day crime map online within the
-                      cities in America. Double security: Henderson's safety plus
-                      Solera's guard gate.
+                      Solera has a guard-gated entry. Crime data is public: Henderson
+                      Police publish a crime map online for any address.
                     </p>
                   </div>
                 </div>
@@ -293,11 +288,11 @@ export default function SoleraAnthemPage() {
                   <DollarSign className="h-6 w-6 text-teal-600 mr-3 flex-shrink-0" />
                   <div>
                     <h3 className="font-bold text-slate-900 mb-2">
-                      Lower HOA Than Larger Communities
+                      HOA Dues
                     </h3>
                     <p className="text-slate-600 text-sm">
-                      $170-$210/month—less than Sun City Anthem's $180-$230
-                      because you're not subsidizing massive amenity complexes.
+                      A smaller amenity footprint than the largest 55+ communities. Get the
+                      current dues from the HOA&apos;s resale package.
                     </p>
                   </div>
                 </div>
@@ -340,8 +335,7 @@ export default function SoleraAnthemPage() {
                     Guard-gated entry in Henderson
                   </strong>
                   <p className="text-slate-600 text-sm">
-                    Double layer of security: Henderson's safety record plus 24/7
-                    guard gate
+                    Staffed guard gate at the entry
                   </p>
                 </div>
               </div>
@@ -410,7 +404,7 @@ export default function SoleraAnthemPage() {
           </section>
         </div>
         <div className="text-center text-sm text-slate-500 mt-8">
-          Last Updated: January 2026
+          Last Updated: December 26, 2026
         </div>
       </main>
       <RealScoutListings />

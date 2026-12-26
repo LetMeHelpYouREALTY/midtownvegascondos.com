@@ -18,38 +18,38 @@ export interface GBPPost {
 // Template posts - Rotate these weekly
 export const gbpPostTemplates: GBPPost[] = [
   {
-    id: "market-update-jan-2026",
+    id: "market-update-nov-2026",
     type: "update",
-    title: "Las Vegas Real Estate Market Update - January 2026",
-    content: `The Las Vegas housing market remains strong heading into 2026! Here's what buyers and sellers need to know:
+    title: "Downtown Las Vegas Condo Market - November 2026",
+    content: `November 2026 numbers for downtown condo buyers and sellers:
 
-📊 Median home price: $450,000 (+4.2% YoY)
-🏠 Active listings: 4,850 homes
-⏱️ Average days on market: 28 days
-📈 Inventory: 2.1 months (seller's market)
+📊 Las Vegas Valley condo median: $263,500, down 13.3% from a year earlier (Las Vegas REALTORS®)
+🏙️ City of Las Vegas condo median: $290,000, up 5.1% (Rechat market data)
+🏠 2,779 valley condos on the market without offers, up 6.4% (Las Vegas REALTORS®)
+⏱️ 59.8% of valley condos sold within 60 days (Las Vegas REALTORS®)
 
-Whether you're buying your first home in Henderson, selling in Summerlin, or looking at 55+ communities like Sun City, now is a great time to make your move.
+Downtown, condos in ZIP 89101 sold for an average of about $346,100 over the 12 months through November 2026 (Rechat market data).
 
 Call Dr. Jan Duffy at (702) 500-1980 for a free market analysis of your home or neighborhood.`,
     cta: {
       text: "Get Free Market Analysis",
       url: "https://heyberkshire.com/home-valuation",
     },
-    publishDate: "2026-01-20",
+    publishDate: "2026-12-26",
     keywords: ["Las Vegas real estate", "Henderson homes", "Summerlin", "55+ communities", "market update"],
   },
   {
     id: "california-relocation",
     type: "update",
     title: "California Buyers: Your Home Equity Goes Further in Las Vegas",
-    content: `Thinking about relocating from California to Las Vegas? Here's why 37% of Las Vegas home buyers come from CA:
+    content: `Thinking about relocating from California to Las Vegas? Here's what buyers compare:
 
-✅ 0% state income tax (save thousands annually)
-✅ 40-60% lower home prices vs. comparable CA properties
-✅ Named public school campuses, better affordability
-✅ 4-hour drive to LA, easy flights everywhere
+✅ Nevada has no state personal income tax
+✅ City of Las Vegas condo median: $290,000 in November 2026 (Rechat market data)
+✅ Walkable downtown: Arts District, Main Street and The Smith Center
+✅ Drive or a short flight to Southern California
 
-A $1.2M California home could buy you a luxury property in Summerlin or The Ridges. Dr. Jan Duffy specializes in California-to-Nevada relocations and can help you maximize your equity.
+Dr. Jan Duffy specializes in California-to-Nevada relocations and can help you maximize your equity.
 
 Call (702) 500-1980 for a free California equity comparison.`,
     cta: {
@@ -88,15 +88,13 @@ Schedule a community tour: (702) 500-1980`,
 
 💰 FHA loans: Only 3.5% down required
 🎖️ VA loans: 0% down for veterans
-🏠 Nevada Housing Division: Down payment assistance up to 5%
+🏠 Nevada Housing Division: down payment assistance programs (income limits apply)
+🏢 2026 FHA loan limit, Clark County: $541,287
 🏗️ Builder incentives: Many offering closing cost credits
 
 Dr. Jan Duffy guides first-time buyers through every step—from pre-approval to keys. Free consultation, no pressure.
 
-Popular first-time buyer neighborhoods:
-- North Las Vegas (median $385K)
-- Mountains Edge (median $475K)
-- Centennial Hills (median $495K)
+Downtown condos for a first purchase: over the 12 months through November 2026, condos averaged about $243,700 in ZIP 89102 and $180,000 in ZIP 89104 (Rechat market data).
 
 Call (702) 500-1980 to start your homeownership journey.`,
     cta: {
@@ -118,10 +116,10 @@ Call (702) 500-1980 to start your homeownership journey.`,
 4️⃣ Address minor repairs before listing
 5️⃣ Work with an agent who knows your neighborhood
 
-Current seller stats:
-📈 +4.2% appreciation YoY
-⏱️ 28 days average time to sell
-💰 98.5% list-to-sale ratio
+November 2026 seller numbers (Las Vegas REALTORS®):
+📉 Valley condo median $263,500, down 13.3% from a year earlier
+⏱️ 59.8% of condos sold within 60 days
+🏠 2,779 condos without offers, up 6.4%
 
 Get a free home valuation from Dr. Jan Duffy: (702) 500-1980`,
     cta: {
@@ -137,16 +135,15 @@ Get a free home valuation from Dr. Jan Duffy: (702) 500-1980`,
     title: "Luxury Living in Las Vegas: The Ridges, MacDonald Highlands & More",
     content: `Las Vegas luxury real estate offers world-class living at Nevada prices:
 
-🏔️ The Ridges, Summerlin - Guard-gated, custom estates from $2M+
+🏔️ The Ridges, Summerlin - Guard-gated custom estates
 ⛰️ MacDonald Highlands - Henderson hillside luxury with Strip views
 🌆 Strip High-Rises - Waldorf, Veer, Panorama condos
-🌳 Southern Highlands - Golf course living from $800K+
+🌳 Southern Highlands - Golf course living with gated sections
 
 Why luxury buyers choose Las Vegas:
 ✅ No state income tax
 ✅ Privacy and discretion
 ✅ World-class dining, entertainment, golf
-✅ 40-60% lower than comparable CA/NY properties
 
 Confidential luxury home search: (702) 500-1980`,
     cta: {

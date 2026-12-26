@@ -20,7 +20,7 @@ import PageHero from "@/components/sections/PageHero";
 export const metadata: Metadata = withPageHeroMetadata("/55-plus-communities/sun-city-aliante", {
   title: "Sun City Aliante Homes for Sale | Most Affordable Sun City | Dr. Jan Duffy",
   description:
-    "Sun City Aliante - the most affordable Sun City in Las Vegas. Homes from $280K-$550K with full amenities. 18-hole golf course, pools, fitness center. Dr. Jan Duffy. Call (702) 500-1980.",
+    "Sun City Aliante - 55+ Sun City community in North Las Vegas with full amenities. 18-hole golf course, pools, fitness center. Dr. Jan Duffy. Call (702) 500-1980.",
   keywords: [
     "Sun City Aliante homes for sale",
     "Sun City Aliante Las Vegas",
@@ -32,7 +32,7 @@ export const metadata: Metadata = withPageHeroMetadata("/55-plus-communities/sun
   openGraph: {
     title: "Sun City Aliante - Most Affordable Sun City in Las Vegas",
     description:
-      "Full amenities at the lowest price point. Golf, pools, fitness, 100+ clubs. From $280K. Dr. Jan Duffy.",
+      "Golf, pools, fitness and clubs in a North Las Vegas 55+ community. Dr. Jan Duffy.",
     type: "website",
   },
 });
@@ -68,7 +68,7 @@ export default function SunCityAliantePage() {
         imageKey="fiftyFiveSunCityAliante"
         pagePath="/55-plus-communities/sun-city-aliante"
         title="Sun City Aliante"
-        subtitle="Full Sun City amenities at the best value. Golf, pools, fitness, and 100+ clubs—from $280K."
+        subtitle="Sun City amenities in North Las Vegas: golf, pools, fitness and clubs."
       />
       <main className="pb-16">
         <div className="container mx-auto px-4">
@@ -93,16 +93,12 @@ export default function SunCityAliantePage() {
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-1">
-                  $280K-$550K
-                </div>
-                <div className="text-slate-300 text-sm">Price Range</div>
+                <div className="text-3xl font-bold text-green-400 mb-1">Recent sales</div>
+                <div className="text-slate-300 text-sm">Ask for this month&apos;s closed sales</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-green-400 mb-1">
-                  $140-$175
-                </div>
-                <div className="text-slate-300 text-sm">Monthly HOA</div>
+                <div className="text-3xl font-bold text-green-400 mb-1">HOA docs</div>
+                <div className="text-slate-300 text-sm">Monthly dues: from the resale package</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold mb-1">2,800+</div>
@@ -167,10 +163,10 @@ export default function SunCityAliantePage() {
                         Sun City Aliante
                       </div>
                       <div className="text-xl font-bold text-green-600">
-                        From $280K
+                        Recent sales on request
                       </div>
                       <div className="text-xs text-slate-500">
-                        HOA: $140-$175/mo
+                        Dues: see HOA resale package
                       </div>
                     </div>
                     <div className="bg-white rounded-lg p-4">
@@ -178,10 +174,10 @@ export default function SunCityAliantePage() {
                         Sun City Summerlin
                       </div>
                       <div className="text-xl font-bold text-slate-600">
-                        From $320K
+                        Recent sales on request
                       </div>
                       <div className="text-xs text-slate-500">
-                        HOA: $155-$195/mo
+                        Dues: see HOA resale package
                       </div>
                     </div>
                     <div className="bg-white rounded-lg p-4">
@@ -189,10 +185,10 @@ export default function SunCityAliantePage() {
                         Sun City Anthem
                       </div>
                       <div className="text-xl font-bold text-slate-600">
-                        From $350K
+                        Recent sales on request
                       </div>
                       <div className="text-xs text-slate-500">
-                        HOA: $180-$230/mo
+                        Dues: see HOA resale package
                       </div>
                     </div>
                   </div>
@@ -327,11 +323,10 @@ export default function SunCityAliantePage() {
                 <CheckCircle className="h-6 w-6 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
                 <div>
                   <strong className="text-slate-900">
-                    Lowest entry price of any Sun City
+                    Compare prices across the three Sun Cities
                   </strong>
                   <p className="text-slate-600 text-sm">
-                    Homes starting around $280K—$40K-$70K less than other Sun City
-                    communities
+                    Ask Dr. Jan for recent closed sales in each before you choose
                   </p>
                 </div>
               </div>
@@ -339,10 +334,10 @@ export default function SunCityAliantePage() {
                 <CheckCircle className="h-6 w-6 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
                 <div>
                   <strong className="text-slate-900">
-                    Lowest HOA fees in the Sun City family
+                    HOA dues
                   </strong>
                   <p className="text-slate-600 text-sm">
-                    $140-$175/month—up to $75/month less than other communities
+                    Get the current dues from the HOA&apos;s resale package
                   </p>
                 </div>
               </div>
@@ -423,7 +418,7 @@ export default function SunCityAliantePage() {
           </section>
         </div>
         <div className="text-center text-sm text-slate-500 mt-8">
-          Last Updated: January 2026
+          Last Updated: December 26, 2026
         </div>
       </main>
       <RealScoutListings />

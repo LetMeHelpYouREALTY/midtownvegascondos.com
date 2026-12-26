@@ -32,7 +32,7 @@ const faqs = [
   {
     question: "What do Sun City Summerlin homes cost in 2026?",
     answer:
-      "Inventory commonly spans roughly $320K–$850K depending on model, golf proximity, and updates. Call Dr. Jan Duffy at (702) 500-1980 for live MLS comps.",
+      "Prices depend on model, golf proximity and updates, so ask for recent closed sales in the section you like. Call Dr. Jan Duffy at (702) 500-1980 for live MLS comps.",
   },
   {
     question: "Is Sun City Summerlin age-restricted?",
@@ -107,12 +107,12 @@ export default function SunCitySummerlinPage() {
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="text-center">
-                <div className="text-3xl font-bold text-amber-400 mb-1">$320K-$850K</div>
-                <div className="text-slate-300 text-sm">Price Range</div>
+                <div className="text-3xl font-bold text-amber-400 mb-1">Recent sales</div>
+                <div className="text-slate-300 text-sm">Ask for this month&apos;s closed sales</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-amber-400 mb-1">$155-$195</div>
-                <div className="text-slate-300 text-sm">Monthly HOA</div>
+                <div className="text-3xl font-bold text-amber-400 mb-1">HOA docs</div>
+                <div className="text-slate-300 text-sm">Monthly dues: from the resale package</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold mb-1">7,700+</div>
@@ -207,7 +207,7 @@ export default function SunCitySummerlinPage() {
                 <h3 className="font-bold text-slate-900 mb-2">The Highlands</h3>
                 <p className="text-slate-600 text-sm mb-3">
                   Original section with mature landscaping. Walking distance to Highland Falls golf
-                  and Mountain Shadows rec center. Homes $320K-$500K.
+                  and Mountain Shadows rec center.
                 </p>
                 <div className="text-xs text-slate-500">Best for: Golf lovers, budget-conscious buyers</div>
               </div>
@@ -215,7 +215,7 @@ export default function SunCitySummerlinPage() {
                 <h3 className="font-bold text-slate-900 mb-2">Sun Terrace</h3>
                 <p className="text-slate-600 text-sm mb-3">
                   Elevated homes with Strip and mountain views. Near Sun Shadows rec center.
-                  Premium lots command $450K-$700K.
+                  Golf-course lots carry premiums.
                 </p>
                 <div className="text-xs text-slate-500">Best for: View seekers, larger homes</div>
               </div>
@@ -223,7 +223,7 @@ export default function SunCitySummerlinPage() {
                 <h3 className="font-bold text-slate-900 mb-2">Eagle Crest</h3>
                 <p className="text-slate-600 text-sm mb-3">
                   Newer section (2000s) with updated floor plans. Adjacent to Eagle Crest golf course.
-                  Homes $400K-$650K.
+                 
                 </p>
                 <div className="text-xs text-slate-500">Best for: Modern amenities, golf course views</div>
               </div>
@@ -231,7 +231,6 @@ export default function SunCitySummerlinPage() {
                 <h3 className="font-bold text-slate-900 mb-2">Pinnacle/Del Webb</h3>
                 <p className="text-slate-600 text-sm mb-3">
                   Premium custom and semi-custom homes. Largest lots, highest elevations, best views.
-                  $600K-$850K+.
                 </p>
                 <div className="text-xs text-slate-500">Best for: Luxury buyers, privacy</div>
               </div>
@@ -247,9 +246,9 @@ export default function SunCitySummerlinPage() {
               <div className="flex items-start">
                 <CheckCircle className="h-6 w-6 text-green-500 mr-3 mt-0.5 flex-shrink-0" />
                 <div>
-                  <strong className="text-slate-900">Lowest HOA fees in Las Vegas 55+ market</strong>
+                  <strong className="text-slate-900">HOA dues cover the amenities</strong>
                   <p className="text-slate-600 text-sm">
-                    $155-$195/month includes all amenities—significantly less than newer communities
+                    Get the current dues and what they include from the HOA&apos;s resale package
                   </p>
                 </div>
               </div>
@@ -343,7 +342,7 @@ export default function SunCitySummerlinPage() {
             </div>
           </section>
         </div>
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: December 26, 2026</div>
       </main>
       <RealScoutListings />
       <Footer />

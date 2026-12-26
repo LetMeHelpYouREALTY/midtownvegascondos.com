@@ -22,6 +22,7 @@ import type { Metadata } from "next";
 import { withPageHeroMetadata } from "@/lib/image-seo";
 import { hyperlocalMeta, midtownNeighborhoods, midtownServiceSchema } from "@/lib/hyperlocal-content";
 import PageHero from "@/components/sections/PageHero";
+import SourcedMarketSnapshot from "@/components/sections/SourcedMarketSnapshot";
 
 export const metadata: Metadata = withPageHeroMetadata("/buyers", {
   title: hyperlocalMeta.buyers.title,
@@ -69,7 +70,6 @@ const buyingSteps = [
 
 const neighborhoods = midtownNeighborhoods.slice(0, 6).map((n) => ({
   name: n.name,
-  price: n.medianPrice,
   description: n.description,
   slug: n.slug,
 }));
@@ -195,10 +195,7 @@ export default function BuyersPage() {
                   href={`/neighborhoods/${neighborhood.slug}`}
                   className="bg-white rounded-lg p-4 border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all"
                 >
-                  <div className="flex justify-between items-center mb-2">
-                    <h3 className="font-bold text-slate-900">{neighborhood.name}</h3>
-                    <span className="text-blue-600 font-semibold">{neighborhood.price}</span>
-                  </div>
+                  <h3 className="font-bold text-slate-900 mb-2">{neighborhood.name}</h3>
                   <p className="text-slate-600 text-sm">{neighborhood.description}</p>
                 </Link>
               ))}
@@ -234,7 +231,7 @@ export default function BuyersPage() {
                   California Relocators
                 </h3>
                 <p className="text-slate-600 text-sm mb-3">
-                  0% state income tax, 40-60% lower home prices. See what your CA equity buys in 
+                  Nevada has no state personal income tax. See what your California equity buys in
                   Las Vegas. Dr. Jan specializes in helping California families transition to Nevada.
                 </p>
                 <span className="text-blue-600 font-semibold text-sm">Learn More →</span>
@@ -334,35 +331,7 @@ export default function BuyersPage() {
             </div>
           </section>
 
-          {/* Market Stats */}
-          <section className="mb-16 bg-blue-600 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
-            <h2 className="text-2xl font-bold mb-4 text-center">
-              Las Vegas Buyer Market Statistics | January 2026
-            </h2>
-            <p className="text-blue-100 text-center max-w-3xl mx-auto mb-8">
-              Understanding the current market helps you make informed decisions about timing, 
-              pricing, and negotiation strategies. Here's a snapshot of what buyers are facing 
-              in the Las Vegas market right now.
-            </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">$450K</div>
-                <div className="text-blue-200 text-sm">Median Home Price</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">4,850</div>
-                <div className="text-blue-200 text-sm">Active Listings</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">28 Days</div>
-                <div className="text-blue-200 text-sm">Avg. Days on Market</div>
-              </div>
-              <div className="text-center">
-                <div className="text-3xl font-bold mb-1">+4.2%</div>
-                <div className="text-blue-200 text-sm">Year-Over-Year</div>
-              </div>
-            </div>
-          </section>
+          <SourcedMarketSnapshot title="Downtown Condo Market, November 2026" />
 
           {/* FAQ */}
           <section className="mb-16 max-w-4xl mx-auto">
@@ -393,7 +362,7 @@ export default function BuyersPage() {
                 },
                 {
                   q: "How competitive is the midtown condo market?",
-                  a: "Well-priced midtown units with updated interiors and reasonable HOA fees typically sell in 30–45 days. Strip-view and walkable Arts District lofts move faster. Dr. Jan's building-specific comps help you make competitive offers.",
+                  a: "Over the 12 months through November 2026, condos in ZIP 89101 took an average of 75 days to sell and in ZIP 89102, 47 days (Rechat market data). Valley-wide, 59.8% of condos sold within 60 days in November 2026 (Las Vegas REALTORS®). Dr. Jan's building-specific sales help you price an offer.",
                 },
                 {
                   q: "What's the best midtown neighborhood for walkable urban living?",
@@ -434,7 +403,7 @@ export default function BuyersPage() {
         </div>
 
         {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: December 26, 2026</div>
       </main>
       <RealScoutListings />
       <Footer />

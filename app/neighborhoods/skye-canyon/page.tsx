@@ -42,7 +42,7 @@ const faqSchema = {
     },
     {
       "@type": "Question",
-      name: "Is Skye Canyon good for families?",
+      name: "What amenities does Skye Canyon have?",
       acceptedAnswer: {
         "@type": "Answer",
         text: "Skye Canyon has parks with splash pads and play areas, community events, and the Skye Center community facility.",
@@ -333,12 +333,11 @@ export default function SkyeCanyonPage() {
               </div>
               <div className="bg-white border border-slate-200 rounded-lg p-6">
                 <h3 className="font-bold text-slate-900 mb-2">
-                  Is Skye Canyon good for families?
+                  What amenities does Skye Canyon have?
                 </h3>
                 <p className="text-slate-600">
-                  Yes, Skye Canyon is designed for families with new schools, extensive children's
-                  amenities, community events, and parks. The community hosts
-                  events throughout the year at Skye Center.
+                  Skye Canyon has parks with splash pads and play areas, trails, community events and
+                  the Skye Center community facility. Check school zoning for any address with CCSD.
                 </p>
               </div>
               <div className="bg-white border border-slate-200 rounded-lg p-6">

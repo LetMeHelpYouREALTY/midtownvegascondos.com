@@ -11,11 +11,9 @@ export const midtownNeighborhoods = [
   {
     name: "Arts District",
     slug: "arts-district",
-    medianPrice: "$325,000",
-    priceChange: "+4.1%",
     description:
       "Walkable gallery row, loft conversions, and creative urban living steps from midtown dining and nightlife.",
-    highlights: ["Gallery Row", "Walk Score 85+", "Loft conversions", "First Friday events"],
+    highlights: ["About 82 acres (City of Las Vegas)", "Brewery Row", "Loft conversions", "First Friday every month"],
     bestFor: "Creatives, urban professionals, walkable lifestyle seekers",
     latitude: 36.1589,
     longitude: -115.1534,
@@ -28,15 +26,13 @@ export const midtownNeighborhoods = [
       {
         question: "What condo types are available in the Arts District?",
         answer:
-          "Loft-style units, boutique mid-rise condos, and newer infill projects. Prices typically start around $250K for studios and reach $800K+ for premium lofts with parking.",
+          "Loft-style units, boutique mid-rise condos, and newer infill projects; much of the newest construction nearby is rental apartments. Over the 12 months through November 2026, condos and townhomes in ZIP 89101, which covers the north Arts District, sold for an average of about $346,100 (45 sales; Source: Rechat market data).",
       },
     ],
   },
   {
     name: "Fremont East",
     slug: "fremont-east",
-    medianPrice: "$295,000",
-    priceChange: "+3.5%",
     description:
       "Revitalized downtown corridor with entertainment, dining, and boutique condo options near the Fremont Street experience.",
     highlights: ["Entertainment district", "Downtown proximity", "Investment potential", "Urban nightlife"],
@@ -54,10 +50,8 @@ export const midtownNeighborhoods = [
   {
     name: "Symphony Park",
     slug: "symphony-park",
-    medianPrice: "$410,000",
-    priceChange: "+5.2%",
     description:
-      "Master-planned urban district anchored by the Smith Center for the Performing Arts and new mid-rise residences.",
+      "A 61-acre city development on a former rail yard, anchored by The Smith Center for the Performing Arts, with new mid-rise and high-rise residences.",
     highlights: ["Smith Center", "Cultural district", "New construction", "Walkable"],
     bestFor: "Culture lovers, professionals, downsizers from suburban homes",
     latitude: 36.1712,
@@ -73,8 +67,6 @@ export const midtownNeighborhoods = [
   {
     name: "One Las Vegas",
     slug: "one-las-vegas",
-    medianPrice: "$650,000",
-    priceChange: "+4.8%",
     description:
       "Luxury high-rise tower with Strip views, resort-style amenities, and full-service concierge living near the midtown / Strip corridor.",
     highlights: ["Strip views", "Resort pool", "Concierge", "High-rise luxury"],
@@ -90,7 +82,7 @@ export const midtownNeighborhoods = [
       {
         question: "What are typical HOA fees at One Las Vegas?",
         answer:
-          "High-rise luxury HOAs in Las Vegas typically range $400–$1,200+/month depending on square footage and amenities. Dr. Jan provides current HOA docs and reserve study summaries for every building before you write.",
+          "Dues depend on the unit and change over time, so get them from the HOA's resale package, not a website. Dr. Jan provides the current HOA documents and reserve study summary for the unit before you write.",
       },
       {
         question: "Is One Las Vegas the same as The Ridges?",
@@ -107,8 +99,6 @@ export const midtownNeighborhoods = [
   {
     name: "The English Residences",
     slug: "the-english-residences",
-    medianPrice: "$475,000",
-    priceChange: "+6.0%",
     description:
       "Condo-hotel residences in the heart of Midtown Arts District — own, stay, or earn when you're away.",
     highlights: ["Condo-hotel", "Managed rental program", "Arts District", "Boutique hotel"],
@@ -126,8 +116,6 @@ export const midtownNeighborhoods = [
   {
     name: "Juhl",
     slug: "juhl",
-    medianPrice: "$520,000",
-    priceChange: "+3.9%",
     description:
       "Modern downtown loft-style condos with rooftop pool, quiet units, and walkable access to Fremont Street.",
     highlights: ["Rooftop pool", "Loft layouts", "Downtown walkability", "Modern design"],
@@ -145,8 +133,6 @@ export const midtownNeighborhoods = [
   {
     name: "Palms Place",
     slug: "palms-place",
-    medianPrice: "$380,000",
-    priceChange: "+2.8%",
     description:
       "High-rise condotel tower with resort amenities, valet parking, and full-service living behind the Palms.",
     highlights: ["Condotel", "Resort amenities", "Valet parking", "Pool complex"],
@@ -169,8 +155,6 @@ export const midtownNeighborhoods = [
   {
     name: "Midtown Plaza",
     slug: "midtown-plaza",
-    medianPrice: "$350,000",
-    priceChange: "+4.5%",
     description:
       "Central midtown address with access to dining, culture, and the energy of Las Vegas's urban renaissance.",
     highlights: ["Central midtown", "Dining access", "Urban energy", "New development"],
@@ -270,7 +254,7 @@ export const hyperlocalMeta = {
   },
   marketReport: {
     title: "Midtown Las Vegas Condo Market Report | Dr. Jan Duffy",
-    description: `Current midtown Las Vegas condo market data — median price ${marketStats.midtown.medianPriceFormatted}, days on market, and inventory. Updated ${marketStats.lastUpdated}.`,
+    description: `Downtown Las Vegas condo sales by ZIP code (Dec 2025–Nov 2026) and the City of Las Vegas condo median of ${marketStats.midtown.medianPriceFormatted} for ${marketStats.lastUpdated}. Sources: Rechat, Las Vegas REALTORS®.`,
   },
 };
 

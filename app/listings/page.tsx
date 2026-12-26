@@ -32,8 +32,8 @@ const faqs = [
       "Yes. The RealScout office listings widget pulls active for-sale inventory. Status and price can change between page loads — confirm details with Dr. Jan before you write an offer.",
   },
   {
-    question: "What is the median midtown condo price?",
-    answer: `As of ${marketStats.lastUpdated}, the midtown condo median is about ${marketStats.midtown.medianPriceFormatted} with roughly ${marketStats.midtown.daysOnMarket} days on market. Live comps beat any static number — call ${agentInfo.phone}.`,
+    question: "What do downtown Las Vegas condos sell for?",
+    answer: `In ${marketStats.lastUpdated}, the condo and townhome median for the City of Las Vegas was ${marketStats.midtown.medianPriceFormatted} (Source: ${marketStats.source}). From December 2025 through November 2026, condos in ZIP 89101 sold for an average of about $346,100. Recent sales in the building itself tell you more — call ${agentInfo.phone}.`,
   },
   {
     question: "Can I search Strip-view and downtown high-rises here?",
@@ -144,9 +144,9 @@ export default function ListingsPage() {
         priority
       >
         <p data-listings-summary className="text-lg text-white/85 max-w-3xl mx-auto mb-6">
-          Midtown median about {marketStats.midtown.medianPriceFormatted} (
-          {marketStats.lastUpdated}). Use the live search below, then call {agentInfo.phone} for
-          building-level comps.
+          City of Las Vegas condo median {marketStats.midtown.medianPriceFormatted} ({marketStats.lastUpdated},
+          {" "}{marketStats.source}). Use the live search below, then call {agentInfo.phone} for
+          building-level sales.
         </p>
         <div className="flex flex-wrap justify-center gap-4 text-sm text-white/80">
           <span className="flex items-center">
@@ -240,19 +240,19 @@ export default function ListingsPage() {
           </section>
 
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
-            <h2 className="text-2xl font-bold mb-8 text-center">Midtown market snapshot</h2>
+            <h2 className="text-2xl font-bold mb-8 text-center">City of Las Vegas condos & townhomes, {marketStats.lastUpdated}</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
               <div>
                 <div className="text-3xl font-bold text-blue-400 mb-1">
                   {marketStats.midtown.medianPriceFormatted}
                 </div>
-                <div className="text-slate-300 text-sm">Midtown median</div>
+                <div className="text-slate-300 text-sm">Median sale price</div>
               </div>
               <div>
                 <div className="text-3xl font-bold text-green-400 mb-1">
                   {marketStats.midtown.yearOverYearChange}
                 </div>
-                <div className="text-slate-300 text-sm">YoY change</div>
+                <div className="text-slate-300 text-sm">Change from Nov 2025</div>
               </div>
               <div>
                 <div className="text-3xl font-bold mb-1">{marketStats.midtown.daysOnMarket}</div>
@@ -262,11 +262,11 @@ export default function ListingsPage() {
                 <div className="text-3xl font-bold text-amber-400 mb-1">
                   ${marketStats.midtown.pricePerSqFt}
                 </div>
-                <div className="text-slate-300 text-sm">Approx. $/sq ft</div>
+                <div className="text-slate-300 text-sm">$ per sq ft</div>
               </div>
             </div>
             <p className="text-center text-slate-400 text-xs mt-6">
-              Updated {marketStats.lastUpdated}. Call {agentInfo.phone} for MLS-verified building comps.
+              Source: {marketStats.source}, {marketStats.lastUpdated}. Downtown ZIP codes by building type are on the market report. Call {agentInfo.phone} for building sales.
             </p>
           </section>
 
@@ -282,14 +282,11 @@ export default function ListingsPage() {
                   href={`/neighborhoods/${area.slug}`}
                   className="rounded-xl border border-slate-200 p-5 hover:border-blue-300 transition-colors"
                 >
-                  <div className="flex justify-between gap-3 mb-2">
-                    <h3 className="font-bold text-slate-900">{area.name}</h3>
-                    <span className="text-sm font-semibold text-blue-600">{area.medianPrice}</span>
-                  </div>
+                  <h3 className="font-bold text-slate-900 mb-2">{area.name}</h3>
                   <p className="text-sm text-slate-600 mb-2">{area.description}</p>
                   <p className="text-xs text-slate-500 flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5" />
-                    {area.priceChange} YoY · View condos
+                    View condos
                   </p>
                 </Link>
               ))}

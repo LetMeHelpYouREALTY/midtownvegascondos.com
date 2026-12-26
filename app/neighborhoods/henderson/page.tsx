@@ -132,11 +132,9 @@ export default function HendersonPage() {
                 licensed since 2008 · 35 years in Las Vegas, brings unmatched expertise to every Henderson transaction.
               </p>
               <p>
-                What sets Henderson apart? Start with safety. Henderson consistently ranks as one of America's
-                largest cities, with crime data published online by Henderson Police. The city's
-                schools, parks, and community events create an environment where
-                families thrive. Add in the fact that Nevada has no state income tax, and you understand why
-                so many Californians are making Henderson their new home.
+                What sets Henderson apart? It is a separate city with its own parks, recreation centers
+                and community events, and Nevada has no state income tax. Crime data is public: Henderson
+                Police publish a crime map online for any address.
               </p>
               <p>
                 The Henderson real estate market offers remarkable diversity. From the established tree-lined
@@ -168,8 +166,7 @@ export default function HendersonPage() {
                     <h4 className="font-bold text-slate-900 text-lg">Family-First Community</h4>
                   </div>
                   <p className="text-slate-600">
-                    Henderson is designed for families. The city operates over 60 parks, multiple recreation
-                    centers, and hundreds of youth programs. The Henderson Libraries system is award-winning,
+                    Henderson runs its own parks, recreation centers and programs. The Henderson Libraries system is award-winning,
                     and community events throughout the year—from the Henderson Farmers Market to the annual
                     Heritage Parade—bring neighbors together.
                   </p>

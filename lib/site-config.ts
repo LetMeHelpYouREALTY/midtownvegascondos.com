@@ -97,25 +97,19 @@ export const officeInfo = {
   },
 };
 
-// Market Statistics (Updated January 2026)
+// Market statistics — sourced and dated. Detail lives in lib/market-data.ts.
+// City of Las Vegas condos & townhomes, November 2026 · Source: Rechat market data.
 export const marketStats = {
-  lastUpdated: "January 2026",
+  lastUpdated: "November 2026",
+  source: "Rechat market data",
+  area: "City of Las Vegas, condos & townhomes",
   midtown: {
-    medianPrice: 385000,
-    medianPriceFormatted: "$385,000",
-    yearOverYearChange: "+3.8%",
-    daysOnMarket: 32,
-    activeListings: 420,
-    pricePerSqFt: 295,
-  },
-  lasVegas: {
-    medianPrice: 450000,
-    medianPriceFormatted: "$450,000",
-    yearOverYearChange: "+4.2%",
-    daysOnMarket: 28,
-    activeListings: 4850,
-    closedSales: 2340,
-    inventoryMonths: 2.1,
+    medianPrice: 290000,
+    medianPriceFormatted: "$290,000",
+    yearOverYearChange: "+5.1%",
+    daysOnMarket: 45,
+    activeListings: 857,
+    pricePerSqFt: 222,
   },
 };
 
@@ -137,31 +131,71 @@ export const valuePropositions = {
     "Licensed since 2008 · 35 years in Las Vegas with $127M+ in Dr. Duffy Group career sales, Dr. Jan Duffy combines deep midtown condo market knowledge with the resources of a global brand.",
 };
 
-// Midtown Las Vegas condo buildings and areas
+// Downtown Las Vegas districts near midtown condos — facts from official sources only.
+// Sources: City of Las Vegas (lasvegasnevada.gov Downtown, Symphony Park, Downtown Loop and
+// GeoCommons downtown master plan pages), 18b Las Vegas Arts District (18b.org),
+// The Smith Center (thesmithcenter.com) and Fremont Street Experience (fremontstreetexperience.com).
+// Read December 26, 2026.
 export const midtownAreas = [
   {
-    name: "One Las Vegas",
-    slug: "one-las-vegas",
-    description: "Luxury high-rise tower with Strip views and resort-style amenities",
-    highlights: ["Strip views", "Resort pool", "Concierge", "High-rise living"],
-  },
-  {
-    name: "Arts District",
+    name: "18b Las Vegas Arts District",
     slug: "arts-district",
-    description: "Walkable urban core with galleries, dining, and loft-style condos",
-    highlights: ["Walkability", "Gallery Row", "Urban lofts", "Downtown proximity"],
+    description:
+      "Named for its original 18 blocks, between Las Vegas Boulevard and I-15 from Hoover Avenue to Colorado Avenue. The city's downtown plan maps it at about 82 acres of galleries, studios, antique shops, bars, restaurants and Brewery Row.",
+    highlights: [
+      "First Friday art night every month since October 2002",
+      "Gemma (337 units) and Myles (311 units) apartments ready for residents",
+      "The Midtown project at 921 S. Main St. plans 208 homes and a plaza",
+    ],
+    source: "18b.org; City of Las Vegas",
   },
   {
-    name: "Fremont East",
-    slug: "fremont-east",
-    description: "Revitalized downtown corridor with boutique condo options",
-    highlights: ["Entertainment", "Restaurants", "Urban lifestyle", "Investment potential"],
+    name: "Main Street",
+    slug: "main-street",
+    description:
+      "Main Street runs through the Arts District from City Hall (495 S. Main St.) south toward Charleston and beyond, lined with vintage and antique shops, studios, bars and restaurants.",
+    highlights: [
+      "Antique and vintage shops in the 1100–1400 blocks of S. Main St.",
+      "Brewery Row stop on the 1500 block of Main Street",
+      "Free Downtown Loop stops at Arts District South and Brewery Row",
+    ],
+    source: "City of Las Vegas; Main Street Las Vegas merchants (mainstreet.vegas)",
   },
   {
     name: "Symphony Park",
     slug: "symphony-park",
-    description: "Master-planned urban district near the Smith Center",
-    highlights: ["Smith Center", "New construction", "Walkable", "Cultural district"],
+    description:
+      "A 61-acre city-owned development on a former Union Pacific rail yard, home to The Smith Center, DISCOVERY Children's Museum and the Frank Gehry-designed Cleveland Clinic Lou Ruvo Center for Brain Health.",
+    highlights: [
+      "More than 600 apartments open (Parc Haven and Auric)",
+      "Capella (22 stories) and Bria apartments by Southern Land",
+      "Planned site of the Las Vegas Museum of Art",
+    ],
+    source: "City of Las Vegas; U.S. EPA Brownfields",
+  },
+  {
+    name: "The Smith Center",
+    slug: "the-smith-center",
+    description:
+      "Southern Nevada's performing arts center at 361 Symphony Park Ave., opened in 2012 and designed by David M. Schwarz in Indiana limestone. It is home to the Broadway Las Vegas series, Nevada Ballet Theatre and the Las Vegas Philharmonic.",
+    highlights: [
+      "Reynolds Hall: 2,050 seats with a full orchestra pit",
+      "Myron's: about 240 seats, cabaret-style",
+      "Troesh Studio Theater: up to 250 seats",
+    ],
+    source: "thesmithcenter.com; City of Las Vegas",
+  },
+  {
+    name: "Fremont Street & Fremont East",
+    slug: "fremont-east",
+    description:
+      "The Fremont Street Experience pedestrian mall covers five city blocks with direct access to eight hotel-casinos. East of it, the Fremont East Entertainment District has vintage neon, small bars, restaurants and the historic El Cortez.",
+    highlights: [
+      "Viva Vision canopy: 1,375 feet long, 90 feet above the street",
+      "Free light shows at the top of every hour, 6 p.m. to 2 a.m.",
+      "Downtown Loop stops at Fremont Street Experience and Sixth Street",
+    ],
+    source: "City of Las Vegas; fremontstreetexperience.com",
   },
 ];
 
@@ -239,9 +273,9 @@ export const commonFAQs = {
         "Review HOA financials, rental restrictions, special assessments, and parking deeded rights. Dr. Jan walks buyers through every disclosure and connects you with lenders experienced in high-rise and condo financing.",
     },
     {
-      question: "How much do midtown Las Vegas condos cost in 2026?",
+      question: "What do downtown Las Vegas condos sell for?",
       answer:
-        "As of January 2026, midtown Las Vegas condos range from approximately $250,000 for studio units to $1M+ for luxury high-rise penthouses with Strip views. Contact Dr. Jan at (702) 500-1980 for current building-specific pricing.",
+        "Over the 12 months from December 2025 through November 2026, condos and townhomes in ZIP 89101 sold for an average of about $346,100 (45 sales), and in ZIP 89106, the ZIP code of The Smith Center, for about $272,100 (18 sales). Source: Rechat market data. Prices vary a lot by building and floor, so call Dr. Jan at (702) 500-1980 for recent sales in the building you like.",
     },
     {
       question: "Can I rent out a midtown Las Vegas condo?",
@@ -258,7 +292,7 @@ export const commonFAQs = {
     {
       question: "How long do midtown condos take to sell?",
       answer:
-        "Well-priced midtown condos typically sell in 30–45 days. Units with Strip views, updated interiors, and reasonable HOA fees tend to move faster. Overpriced units can sit 90+ days.",
+        "It depends on the building and the price. Over the 12 months from December 2025 through November 2026, condos in ZIP 89101 sold after an average of 75 days on the market, and in ZIP 89102 after 47 days (Source: Rechat market data). Across the Las Vegas Valley, 59.8% of condos sold within 60 days in November 2026 (Source: Las Vegas REALTORS®).",
     },
   ],
 };

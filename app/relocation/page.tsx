@@ -53,40 +53,39 @@ const relocationSchema = {
 
 const popularRelocationAreas = [
   {
+    name: "Downtown & Arts District",
+    best: "Condos, lofts, walkable streets",
+    highlights: "Main Street shops, First Friday, The Smith Center, free city Downtown Loop shuttle",
+  },
+  {
     name: "Summerlin",
-    best: "Families, professionals",
-    highlights: "Nearby public schools, 150+ parks, Red Rock Canyon proximity, master-planned living",
-    from: "$500K",
+    best: "Detached homes, golf, trails",
+    highlights: "Red Rock Canyon nearby, master-planned villages, community parks and trails",
   },
   {
     name: "Henderson",
-    best: "Families, retirees",
-    highlights: "Public crime maps online, nearby public schools, community feel, diverse neighborhoods",
-    from: "$450K",
+    best: "Detached homes and townhomes",
+    highlights: "Separate city with its own parks, Lake Las Vegas and Green Valley, I-215 access",
   },
   {
     name: "Green Valley",
-    best: "Established families",
+    best: "Mature landscaping, golf",
     highlights: "Mature landscaping, championship golf, shopping and dining, Henderson location",
-    from: "$480K",
   },
   {
     name: "Skye Canyon",
     best: "Buyers who want more bedrooms",
     highlights: "Newest construction, mountain trail access, modern amenities, growing area",
-    from: "$500K",
   },
   {
     name: "Southern Highlands",
     best: "Luxury buyers, golfers",
     highlights: "Guard-gated sections, championship golf, mountain views, resort living",
-    from: "$700K",
   },
   {
     name: "Inspirada",
-    best: "Families, active adults",
+    best: "Newer homes, community pools",
     highlights: "Resort-style pools, extensive trails, new homes, Henderson convenience",
-    from: "$450K",
   },
 ];
 
@@ -136,25 +135,25 @@ export default function RelocationPage() {
           <section className="mb-16 bg-slate-900 text-white rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
             <h2 className="text-2xl font-bold mb-4 text-center">Why People Are Moving to Las Vegas</h2>
             <p className="text-slate-300 text-center max-w-3xl mx-auto mb-8">
-              Las Vegas has become one of the fastest-growing cities in America, attracting 
-              families, professionals, and retirees from across the country. Here's why so 
+              Las Vegas draws buyers from across the country, from first-time condo owners to
+              retirees. Here's why so 
               many people are making the move to Southern Nevada.
             </p>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="text-center">
                 <DollarSign className="h-12 w-12 text-green-400 mx-auto mb-3" />
                 <h3 className="font-bold mb-1">No State Income Tax</h3>
-                <p className="text-slate-400 text-sm">Keep more of what you earn—California residents can save 10%+ on taxes</p>
+                <p className="text-slate-400 text-sm">Nevada has no state personal income tax</p>
               </div>
               <div className="text-center">
                 <Sun className="h-12 w-12 text-yellow-400 mx-auto mb-3" />
-                <h3 className="font-bold mb-1">300+ Days of Sunshine</h3>
+                <h3 className="font-bold mb-1">Sunny, Dry Climate</h3>
                 <p className="text-slate-400 text-sm">Year-round outdoor lifestyle with golf, hiking, and recreation</p>
               </div>
               <div className="text-center">
                 <Building className="h-12 w-12 text-blue-400 mx-auto mb-3" />
                 <h3 className="font-bold mb-1">Affordable Housing</h3>
-                <p className="text-slate-400 text-sm">40-60% lower home prices than California coastal cities</p>
+                <p className="text-slate-400 text-sm">City of Las Vegas condo median: $290,000 in November 2026 (Rechat market data)</p>
               </div>
               <div className="text-center">
                 <Users className="h-12 w-12 text-purple-400 mx-auto mb-3" />
@@ -220,13 +219,8 @@ export default function RelocationPage() {
                   key={area.name}
                   className="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-lg transition-shadow"
                 >
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="font-bold text-lg text-slate-900">{area.name}</h3>
-                    <span className="bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-1 rounded">
-                      From {area.from}
-                    </span>
-                  </div>
-                  <p className="text-sm text-blue-600 mb-3">Best for: {area.best}</p>
+                  <h3 className="font-bold text-lg text-slate-900 mb-2">{area.name}</h3>
+                  <p className="text-sm text-blue-600 mb-3">Look for: {area.best}</p>
                   <p className="text-slate-600 text-sm">{area.highlights}</p>
                 </div>
               ))}
@@ -301,25 +295,23 @@ export default function RelocationPage() {
             <h2 className="text-2xl font-bold mb-4 text-center">Moving from California?</h2>
             <p className="text-blue-100 text-center max-w-3xl mx-auto mb-8">
               California to Nevada is one of the most popular relocation routes in the country. 
-              Thousands of California families move to Las Vegas each year seeking lower costs, 
-              no state income tax, and a better quality of life. Here's what the numbers look like.
+              Many Californians move to Las Vegas for lower housing costs and no state income tax.
+              Here is what to compare.
             </p>
             <div className="grid md:grid-cols-2 gap-8">
               <div>
                 <h3 className="font-bold text-lg mb-3">What You'll Save</h3>
                 <ul className="space-y-2 text-blue-100">
-                  <li>• <strong>State income tax:</strong> 0% vs CA's up to 13.3%</li>
-                  <li>• <strong>Home prices:</strong> 40-60% lower than LA/SF</li>
-                  <li>• <strong>Property taxes:</strong> Typically lower rates</li>
-                  <li>• <strong>Cost of living:</strong> 30-40% less overall</li>
-                  <li>• <strong>Example:</strong> $200K earner saves $20K+ in taxes annually</li>
+                  <li>• <strong>State income tax:</strong> Nevada has none; ask your tax adviser what that means for you</li>
+                  <li>• <strong>Condo prices:</strong> $290,000 City of Las Vegas condo median, Nov 2026 (Rechat)</li>
+                  <li>• <strong>Valley condos:</strong> $263,500 median, Nov 2026 (Las Vegas REALTORS®)</li>
+                  <li>• <strong>Property taxes:</strong> Compare your county&apos;s rate with Clark County&apos;s</li>
                 </ul>
               </div>
               <div>
                 <h3 className="font-bold text-lg mb-3">What You'll Gain</h3>
                 <ul className="space-y-2 text-blue-100">
-                  <li>• <strong>More home:</strong> 50%+ more space for your budget</li>
-                  <li>• <strong>Short commutes:</strong> 20-30 min vs 60+ in CA</li>
+                  <li>• <strong>Walkable downtown:</strong> Arts District, Main Street and Symphony Park</li>
                   <li>• <strong>Outdoor recreation:</strong> Red Rock, Lake Mead, skiing</li>
                   <li>• <strong>Entertainment:</strong> World-class dining, shows, sports</li>
                   <li>• <strong>Easy visits back:</strong> 4-hour drive, 1-hour flight to SoCal</li>
@@ -387,12 +379,12 @@ export default function RelocationPage() {
                   a: "Absolutely. Dr. Jan provides virtual tours, video walkthroughs, and detailed neighborhood analysis so you can purchase confidently before relocating. Many clients buy their Las Vegas home without ever visiting in person until closing day.",
                 },
                 {
-                  q: "What are the best areas for families relocating to Las Vegas?",
-                  a: "Summerlin, Henderson (especially Green Valley and Inspirada), and Skye Canyon are popular for their parks, trails, and newer schools. School ratings and police crime maps are public, and Dr. Jan can match you with the right area based on your specific priorities—commute, budget, size, and lifestyle.",
+                  q: "Which areas should I look at when relocating to Las Vegas?",
+                  a: "It depends on the home you want. Downtown and the Arts District have condos and lofts near Main Street and The Smith Center. Summerlin, Henderson (including Green Valley and Inspirada) and Skye Canyon have more detached homes, parks and trails. For schools, look up the zoned schools for a specific address with CCSD. Dr. Jan matches areas to your commute, budget, size and lifestyle.",
                 },
                 {
                   q: "How does the cost of living compare to California?",
-                  a: "Las Vegas costs about 30-40% less than LA/Orange County and 50%+ less than San Francisco. The biggest savings come from no state income tax (California charges up to 13.3%) and significantly lower housing costs. A family earning $200K in California could save $20,000+ annually just in state taxes.",
+                  a: "Housing is usually the biggest difference: the City of Las Vegas condo median was $290,000 in November 2026 (Rechat market data), and the valley single-family median was $476,000 (Las Vegas REALTORS®). Nevada also has no state personal income tax. Compare these with your current costs, and ask a tax adviser about your own situation.",
                 },
                 {
                   q: "Do you help coordinate the sale of my current home too?",
@@ -400,11 +392,11 @@ export default function RelocationPage() {
                 },
                 {
                   q: "What's the job market like in Las Vegas?",
-                  a: "Las Vegas has diversified beyond gaming and hospitality. Major growth sectors include healthcare (Intermountain Health, UMC), technology (Switch, various startups), sports (Raiders, Golden Knights, Aces), logistics (Amazon), and professional services. The economy is growing faster than the national average.",
+                  a: "Las Vegas has diversified beyond gaming and hospitality. Large employers include healthcare (Intermountain Health, UMC), technology (Switch), sports (Raiders, Golden Knights, Aces), logistics (Amazon) and professional services.",
                 },
                 {
-                  q: "Is Las Vegas safe for families?",
-                  a: "Henderson Police and LVMPD both publish crime data online, so you can compare Summerlin, Green Valley, Inspirada, and any other neighborhood yourself. Dr. Jan can point you to those sources for any area you're considering.",
+                  q: "Where can I find crime data for a neighborhood?",
+                  a: "Crime data is public: LVMPD and Henderson Police both publish crime maps online, so you can look up any address yourself.",
                 },
               ].map((faq, index) => (
                 <div key={index} className="bg-slate-50 rounded-lg p-6">
@@ -442,7 +434,7 @@ export default function RelocationPage() {
         </div>
 
         {/* Last Updated */}
-        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: January 2026</div>
+        <div className="text-center text-sm text-slate-500 mt-8">Last Updated: December 26, 2026</div>
       </main>
       <RealScoutListings />
       <Footer />

@@ -32,7 +32,7 @@ const faqs = [
   {
     question: "What is the Trilogy at Summerlin price range?",
     answer:
-      "Homes commonly trade from about $500K to $1.1M+ depending on elevation, upgrades, and inventory. Call Dr. Jan Duffy at (702) 500-1980 for current listings.",
+      "Prices depend on elevation, upgrades and inventory, so ask for recent closed sales. Call Dr. Jan Duffy at (702) 500-1980 for current listings.",
   },
   {
     question: "Is Trilogy at Summerlin age-restricted?",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   ...withPageHeroMetadata(PATH, {
     title: "Trilogy at Summerlin Homes for Sale | Luxury 55+ | Dr. Jan Duffy",
     description:
-      "Trilogy at Summerlin luxury 55+ homes — resort amenities, spa, contemporary designs. Often $500K–$1.1M. Dr. Jan Duffy. Call (702) 500-1980.",
+      "Trilogy at Summerlin luxury 55+ homes — resort amenities, spa, contemporary designs. Dr. Jan Duffy. Call (702) 500-1980.",
     keywords: [
       "Trilogy at Summerlin homes for sale",
       "Trilogy Summerlin Las Vegas",
@@ -111,16 +111,12 @@ export default function TrilogySummerlinPage() {
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="text-center">
-                <div className="text-3xl font-bold text-rose-400 mb-1">
-                  $500K-$1.1M
-                </div>
-                <div className="text-slate-300 text-sm">Price Range</div>
+                <div className="text-3xl font-bold text-rose-400 mb-1">Recent sales</div>
+                <div className="text-slate-300 text-sm">Ask for this month&apos;s closed sales</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-rose-400 mb-1">
-                  $250-$350
-                </div>
-                <div className="text-slate-300 text-sm">Monthly HOA</div>
+                <div className="text-3xl font-bold text-rose-400 mb-1">HOA docs</div>
+                <div className="text-slate-300 text-sm">Monthly dues: from the resale package</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold mb-1">800+</div>
@@ -447,7 +443,7 @@ export default function TrilogySummerlinPage() {
           </section>
         </div>
         <div className="text-center text-sm text-slate-500 mt-8">
-          Last Updated: January 2026
+          Last Updated: December 26, 2026
         </div>
       </main>
       <RealScoutListings />

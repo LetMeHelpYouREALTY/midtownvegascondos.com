@@ -99,7 +99,7 @@ export function generateRealEstateAgentSchema() {
     description: siteConfig.description,
     telephone: agentInfo.phoneTel.replace("tel:", ""),
     email: agentInfo.email,
-    priceRange: "$385K - $10M+",
+    priceRange: "$$-$$$$",
     address: {
       "@type": "PostalAddress",
       streetAddress: officeInfo.address.street,

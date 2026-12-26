@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `/neighborhoods/${area.slug}`,
       {
         title: `${area.name} Condos for Sale | Midtown Las Vegas | Dr. Jan Duffy`,
-        description: `${area.description} Search ${area.name} condos with Dr. Jan Duffy, midtown Las Vegas condo specialist. Median ${area.medianPrice}. Call ${agentInfo.phone}.`,
+        description: `${area.description} Search ${area.name} condos with Dr. Jan Duffy, midtown Las Vegas condo specialist. Call ${agentInfo.phone}.`,
         keywords: [
           `${area.name} condos Las Vegas`,
           `${area.name} midtown condos`,
@@ -100,16 +100,6 @@ export default async function MidtownNeighborhoodPage({ params }: PageProps) {
         subtitle={area.description}
         priority
       >
-        <div className="flex flex-wrap justify-center gap-4 mb-6">
-          <div className="bg-white/10 backdrop-blur-sm rounded-lg px-4 py-3 border border-white/20">
-            <div className="text-2xl font-bold text-white">{area.medianPrice}</div>
-            <div className="text-sm text-white/70">Median condo price</div>
-          </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-lg px-4 py-3 border border-white/20">
-            <div className="text-2xl font-bold text-green-400">{area.priceChange}</div>
-            <div className="text-sm text-white/70">Year over year</div>
-          </div>
-        </div>
         <p className="text-white/85 mb-4">
           <strong className="text-white">Best for:</strong> {area.bestFor}
         </p>

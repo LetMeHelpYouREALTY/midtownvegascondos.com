@@ -8,9 +8,16 @@ import Footer from "@/components/layouts/Footer";
 import AgentPhoto from "@/components/shared/AgentPhoto";
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Home as HomeIcon, TrendingUp, Shield, Users } from "lucide-react";
+import { Phone, Palette, Store, Landmark, Theater, Sparkles } from "lucide-react";
 import { DEFAULT_CONFIG } from "@/lib/domain-config";
-import { agentInfo, homePageTitle, marketStats, midtownAreas, siteConfig } from "@/lib/site-config";
+import { agentInfo, homePageTitle, midtownAreas, siteConfig } from "@/lib/site-config";
+import {
+  cityCondoNov2026,
+  downtownCondoZips,
+  formatUsd,
+  LAST_UPDATED,
+  valleyNov2026,
+} from "@/lib/market-data";
 import { defaultFaqs } from "@/lib/faqs";
 import { getHeroImage } from "@/lib/hero-images";
 import {
@@ -107,10 +114,6 @@ export default function Home() {
                 <span className="font-semibold text-white">Since 2008</span>
                 <span>Licensed</span>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="font-semibold text-white">1.0★</span>
-                <span>1 Google review</span>
-              </div>
             </div>
 
             <figure className="mt-10 mx-auto max-w-2xl border-t border-white/20 pt-4 text-left md:text-center">
@@ -145,59 +148,107 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Value Proposition */}
+        {/* Downtown, district by district — sourced facts, not a shared template */}
         <section className="bg-white py-16 md:py-20">
           <div className="container mx-auto px-4">
             <div className="mx-auto mb-12 max-w-4xl text-center">
               <h2 className="mb-4 text-3xl font-bold text-slate-900 md:text-4xl">
-                Why Work With Dr. Jan Duffy?
+                Downtown Las Vegas, District by District
               </h2>
               <p className="text-lg text-slate-600">
-                Midtown Las Vegas condo specialist.
+                Midtown condos sit where the Arts District, Main Street, Symphony Park and
+                Fremont Street meet. Here is what is in each one, from the people who run them.
               </p>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-              {[
-                { icon: Shield, title: "HOA Expertise", desc: "CC&R review, rental caps, and special assessment checks on every building" },
-                { icon: Users, title: "Referral Network", desc: "Nationwide referral network for relocations to or from Las Vegas" },
-                { icon: TrendingUp, title: "$127M+ Sold", desc: "Proven midtown and valley-wide results" },
-                { icon: HomeIcon, title: "Condo Specialist", desc: "High-rise towers, urban lofts, Arts District — one expert for all midtown condos" },
-              ].map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="text-center p-6">
-                  <div className="bg-blue-100 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-                    <Icon className="h-8 w-8 text-blue-600" />
-                  </div>
-                  <h3 className="font-bold text-lg mb-2">{title}</h3>
-                  <p className="text-slate-600 text-sm">{desc}</p>
-                </div>
-              ))}
+            <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {midtownAreas.map((area, i) => {
+                const Icon = [Palette, Store, Landmark, Theater, Sparkles][i] ?? Palette;
+                return (
+                  <article
+                    key={area.slug}
+                    className="rounded-lg border border-slate-200 bg-slate-50 p-6"
+                  >
+                    <div className="mb-3 flex items-center gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100">
+                        <Icon className="h-5 w-5 text-blue-600" aria-hidden />
+                      </div>
+                      <h3 className="text-lg font-bold text-slate-900">{area.name}</h3>
+                    </div>
+                    <p className="mb-4 text-sm text-slate-700">{area.description}</p>
+                    <ul className="mb-4 space-y-1 text-sm text-slate-700">
+                      {area.highlights.map((h) => (
+                        <li key={h} className="flex gap-2">
+                          <span className="text-blue-600" aria-hidden>
+                            •
+                          </span>
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-xs text-slate-500">Source: {area.source}</p>
+                  </article>
+                );
+              })}
+              <article className="rounded-lg border border-blue-200 bg-blue-50 p-6">
+                <h3 className="mb-3 text-lg font-bold text-slate-900">Getting Around</h3>
+                <p className="mb-3 text-sm text-slate-700">
+                  The city&apos;s free Downtown Loop shuttle links the Arts District, Brewery Row,
+                  Fremont East, the Fremont Street Experience, Symphony Park, the North Premium
+                  Outlets and The Strat.
+                </p>
+                <p className="mb-4 text-sm text-slate-700">
+                  Hours: Sunday–Thursday 11 a.m.–6 p.m.; Friday–Saturday 3–10 p.m. On First
+                  Friday a special route runs from the City Hall garage at 495 S. Main St.
+                </p>
+                <p className="text-xs text-slate-500">
+                  Source: City of Las Vegas, Downtown Loop page (read {LAST_UPDATED})
+                </p>
+              </article>
             </div>
           </div>
         </section>
 
-        {/* Market Stats */}
+        {/* Market figures: downtown ZIP codes (Rechat), city and valley context */}
         <section className="py-16 bg-slate-900 text-white">
           <div className="container mx-auto px-4">
-            <div className="text-center mb-10">
+            <div className="text-center mb-10 max-w-3xl mx-auto">
               <h2 className="text-3xl font-bold mb-3">
-                {config.neighborhood} Real Estate Market
+                Downtown Condo Sales by ZIP Code
               </h2>
-              <p className="text-slate-400">Current data — updated regularly</p>
+              <p className="text-slate-400">
+                Condos and townhomes, {downtownCondoZips.period}. Downtown sees only a few
+                condo sales a month, so these are 12-month totals and averages.
+              </p>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
-              {[
-                { value: marketStats.midtown.medianPriceFormatted, label: "Median Condo Price", sub: marketStats.midtown.yearOverYearChange + " YoY" },
-                { value: String(marketStats.midtown.daysOnMarket), label: "Avg Days on Market", sub: "" },
-                { value: marketStats.midtown.activeListings.toLocaleString(), label: "Active Condo Listings", sub: "" },
-                { value: "$" + marketStats.midtown.pricePerSqFt, label: "Avg Price/Sq Ft", sub: "" },
-              ].map(({ value, label, sub }) => (
-                <div key={label} className="text-center">
-                  <div className="text-4xl font-bold text-blue-400 mb-1">{value}</div>
-                  <div className="text-slate-300 text-sm">{label}</div>
-                  {sub && <div className="text-green-400 text-xs mt-1">{sub}</div>}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+              {downtownCondoZips.rows.map((row) => (
+                <div key={row.zip} className="rounded-lg border border-slate-700 p-5 text-center">
+                  <div className="text-slate-300 text-sm font-semibold mb-1">{row.label}</div>
+                  <div className="text-3xl font-bold text-blue-400 mb-1">
+                    {formatUsd(row.averagePrice)}
+                  </div>
+                  <div className="text-slate-400 text-xs mb-3">average sale price</div>
+                  <div className="text-slate-300 text-xs">
+                    {row.sold} sold · {row.averageDays} days on market (average) · $
+                    {row.pricePerSqFt}/sq ft
+                  </div>
+                  <div className="text-slate-400 text-xs mt-1">
+                    {row.activeNov} for sale in November 2026
+                  </div>
+                  <div className="text-slate-500 text-xs mt-3">{row.note}</div>
                 </div>
               ))}
             </div>
+            <p className="text-center text-xs text-slate-400 mt-8 max-w-3xl mx-auto">
+              Source: {downtownCondoZips.source}, {downtownCondoZips.period}. For the whole{" "}
+              {cityCondoNov2026.area} in {cityCondoNov2026.period}, the condo and townhome
+              median was {cityCondoNov2026.medianPriceFormatted} ({cityCondoNov2026.changeYoY}{" "}
+              from {cityCondoNov2026.yearAgoMedianFormatted} a year earlier), with{" "}
+              {cityCondoNov2026.sold} sales (Source: {cityCondoNov2026.source}). Valley-wide,
+              the condo median was {valleyNov2026.condoMedian}, {valleyNov2026.condoChange}, and{" "}
+              {valleyNov2026.condosSoldWithin60Days} of condos sold within 60 days (
+              {valleyNov2026.label}).
+            </p>
             <div className="text-center mt-8">
               <Link href="/market-report" className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-md font-semibold transition-colors">
                 Full Market Report
@@ -206,44 +257,12 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Midtown Areas */}
-        <section className="py-16 md:py-20 bg-slate-50">
-          <div className="container mx-auto px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-                Midtown Las Vegas Condo Neighborhoods
-              </h2>
-              <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-                From Strip-adjacent high-rises to Arts District lofts — explore Las Vegas urban living.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-              {midtownAreas.map((area) => (
-                <div
-                  key={area.slug}
-                  className="bg-white rounded-lg border border-slate-200 p-6 shadow-sm hover:shadow-md transition-shadow"
-                >
-                  <h3 className="font-bold text-lg text-slate-900 mb-2">{area.name}</h3>
-                  <p className="text-slate-600 text-sm mb-4">{area.description}</p>
-                  <ul className="space-y-1">
-                    {area.highlights.map((h) => (
-                      <li key={h} className="text-xs text-blue-600 font-medium">
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <RealScoutListings />
         <WhyChooseUs />
         <ReviewsSection />
         <FAQSection
-          title="Midtown Las Vegas Condo FAQs"
-          subtitle="Common questions about buying and selling midtown Vegas condos"
+          title="Downtown Las Vegas Condo FAQs"
+          subtitle="Where things are, what condos sell for, and how to check a building"
         />
 
         {/* Domain-Specific CTA */}
@@ -273,6 +292,7 @@ export default function Home() {
             <p className="mt-6 text-blue-200 text-sm">
               Dr. Jan Duffy | REALTOR®
             </p>
+            <p className="mt-2 text-blue-200 text-xs">Last updated: {LAST_UPDATED}</p>
           </div>
         </section>
       </main>
