@@ -271,7 +271,7 @@ export default function RelocationPage() {
                 <ul className="space-y-2 text-slate-700">
                   <li className="flex items-start">
                     <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <span>School ratings and test score comparisons</span>
+                    <span>Assigned schools for each address (check zoning with CCSD)</span>
                   </li>
                   <li className="flex items-start">
                     <CheckCircle className="h-4 w-4 text-green-500 mr-2 mt-1 flex-shrink-0" />

@@ -530,7 +530,7 @@ export const heroImages = {
   ),
   nbCentennialHills: hero(
     "unsplash-NY8.webp",
-    "Centennial Hills northwest Las Vegas family homes near Red Rock views",
+    "Centennial Hills northwest Las Vegas single-family homes near Red Rock views",
     "Centennial Hills residential neighborhood.",
     "Centennial Hills, Las Vegas, NV",
     36.29,

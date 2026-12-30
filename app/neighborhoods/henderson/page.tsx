@@ -24,7 +24,7 @@ const neighborhoodSchema = {
   "@context": "https://schema.org",
   "@type": "Place",
   name: "Henderson, Nevada",
-  description: "Nevada's second-largest city known for parks, master-planned communities, and public crime data",
+  description: "Nevada's second-largest city known for parks and master-planned communities",
   geo: {
     "@type": "GeoCoordinates",
     latitude: "36.0395",
@@ -42,14 +42,6 @@ const faqSchema = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "As of January 2026, Henderson's median home price is $485,000, up 5.1% from last year. Prices range from $350,000 for condos to over $2 million in luxury communities like MacDonald Highlands.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How safe is Henderson compared to Las Vegas?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Henderson Police publish a 90-day crime map online, and the city appears in national 'Best Places to Live' lists. Dr. Jan can point you to the data for any neighborhood.",
       },
     },
     {
@@ -133,12 +125,12 @@ export default function HendersonPage() {
               </p>
               <p>
                 What sets Henderson apart? It is a separate city with its own parks, recreation centers
-                and community events, and Nevada has no state income tax. Crime data is public: Henderson
-                Police publish a crime map online for any address.
+                and community events, and Nevada has no state income tax. Crime data is public. See the
+                police department&apos;s crime map.
               </p>
               <p>
-                The Henderson real estate market offers remarkable diversity. From the established tree-lined
-                streets of <strong>Green Valley</strong> to the resort-style amenities of <strong>Inspirada</strong>,
+                The Henderson real estate market offers remarkable diversity. From the tree-lined
+                streets and mature landscaping of <strong>Green Valley</strong> to the resort-style amenities of <strong>Inspirada</strong>,
                 from the luxury estates of <strong>MacDonald Highlands</strong> to the waterfront properties at
                 <strong> Lake Las Vegas</strong>—Henderson has a community for every lifestyle and budget.
                  Dr. Jan Duffy knows each of these
@@ -154,16 +146,13 @@ export default function HendersonPage() {
                     <h4 className="font-bold text-slate-900 text-lg">Crime Data You Can Check</h4>
                   </div>
                   <p className="text-slate-600">
-                    Henderson Police publish crime data, and the city regularly appears among America's
-                    largest cities. The Henderson Police Department's community policing approach and
-                    active neighborhood watch programs give
-                    families peace of mind.
+                    Crime data is public. See the police department&apos;s crime map.
                   </p>
                 </div>
                 <div className="bg-slate-50 p-6 rounded-xl">
                   <div className="flex items-center mb-4">
                     <Users className="h-8 w-8 text-blue-600 mr-3" />
-                    <h4 className="font-bold text-slate-900 text-lg">Family-First Community</h4>
+                    <h4 className="font-bold text-slate-900 text-lg">Parks, Recreation & Events</h4>
                   </div>
                   <p className="text-slate-600">
                     Henderson runs its own parks, recreation centers and programs. The Henderson Libraries system is award-winning,
@@ -177,14 +166,14 @@ export default function HendersonPage() {
               <h3 className="text-2xl font-bold text-slate-900 mt-12 mb-6">Henderson School Districts</h3>
               <div className="not-prose bg-white border border-slate-200 rounded-xl p-6">
                 <p className="text-slate-700 mb-4">
-                  Henderson offers some of Nevada's nearby public schools through Clark County School District,
-                  plus excellent charter and private options:
+                  Henderson is served by Clark County School District, plus charter and private options.
+                  Assignments depend on the address, so check zoning with CCSD. Schools in Henderson include:
                 </p>
                 <div className="grid md:grid-cols-3 gap-4">
                   <div>
                     <h5 className="font-bold text-slate-900 mb-2">Elementary Schools</h5>
                     <ul className="text-slate-600 text-sm space-y-1">
-                      <li>• John C. Vanderburg (9/10)</li>
+                      <li>• John C. Vanderburg</li>
                       <li>• Elise L. Wolff Elementary</li>
                       <li>• C.T. Sewell Elementary</li>
                       <li>• Pinecrest Academy (Charter)</li>
@@ -194,7 +183,7 @@ export default function HendersonPage() {
                   <div>
                     <h5 className="font-bold text-slate-900 mb-2">Middle & High Schools</h5>
                     <ul className="text-slate-600 text-sm space-y-1">
-                      <li>• Coronado High School (8/10)</li>
+                      <li>• Coronado High School</li>
                       <li>• Green Valley High School</li>
                       <li>• Foothill High School</li>
                       <li>• Bob Miller Middle School</li>
@@ -298,21 +287,6 @@ export default function HendersonPage() {
             </div>
           </section>
 
-          {/* Expert Quote */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <div className="bg-blue-50 border-l-4 border-blue-600 rounded-lg p-8">
-              <blockquote className="text-lg text-slate-700 italic mb-4">
-                "Henderson offers something for everyone—condos, single-story homes, and 4+ bedroom floor plans.
-                As a REALTOR®, I help clients cut through the options and find
-                the community that fits their lifestyle. There's a reason Henderson keeps winning 'Best Places
-                to Live' awards."
-              </blockquote>
-              <cite className="text-slate-900 font-semibold">
-                — Dr. Jan Duffy, REALTOR®
-              </cite>
-            </div>
-          </section>
-
           {/* FAQ Section */}
           <section className="mb-16 max-w-4xl mx-auto">
             <h2 className="text-3xl font-bold text-slate-900 mb-8 text-center">
@@ -331,20 +305,10 @@ export default function HendersonPage() {
               </div>
               <div className="bg-white border border-slate-200 rounded-lg p-6">
                 <h3 className="font-bold text-slate-900 mb-2">
-                  How safe is Henderson compared to Las Vegas?
-                </h3>
-                <p className="text-slate-600">
-                  Henderson Police publish crime data. It has been named
-                  in national "Best Places to Live" rankings
-                  for its parks, trails, and public crime data.
-                </p>
-              </div>
-              <div className="bg-white border border-slate-200 rounded-lg p-6">
-                <h3 className="font-bold text-slate-900 mb-2">
                   What are the best neighborhoods in Henderson?
                 </h3>
                 <p className="text-slate-600">
-                  Henderson's top neighborhoods include Green Valley (established, mature landscaping),
+                  Henderson's top neighborhoods include Green Valley (mature landscaping),
                   Inspirada (resort-style amenities), MacDonald Highlands (luxury), Anthem (parks and community centers),
                   and Lake Las Vegas (waterfront living). Each offers distinct lifestyle options.
                 </p>

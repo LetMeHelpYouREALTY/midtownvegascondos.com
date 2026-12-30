@@ -238,7 +238,7 @@ export default function SoleraAnthemPage() {
           {/* Henderson Location */}
           <section className="mb-16 bg-slate-50 rounded-2xl p-8 md:p-12 max-w-5xl mx-auto">
             <h2 className="text-3xl font-bold text-slate-900 mb-6 text-center">
-              Henderson: Crime Data You Can Check
+              Henderson Location
             </h2>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-white rounded-xl p-6 border border-slate-200">
@@ -249,8 +249,8 @@ export default function SoleraAnthemPage() {
                       Guard-Gated Entry
                     </h3>
                     <p className="text-slate-600 text-sm">
-                      Solera has a guard-gated entry. Crime data is public: Henderson
-                      Police publish a crime map online for any address.
+                      Solera has a guard-gated entry. Crime data is public. See the
+                      police department&apos;s crime map.
                     </p>
                   </div>
                 </div>

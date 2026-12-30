@@ -115,7 +115,7 @@ export default function MountainsEdgePage() {
                 master-planned community amenities at prices significantly below Summerlin or
                 Henderson. This 3,500-acre community in southwest Las Vegas offers mountain views,
                 exceptional parks, and modern homes—without the premium prices of the valley's
-                more established luxury markets. Dr. Jan Duffy
+                older luxury markets. Dr. Jan Duffy
                 helps value-conscious buyers discover Mountains Edge's potential.
               </p>
               <p>
@@ -130,8 +130,8 @@ export default function MountainsEdgePage() {
                 Dr. Jan Duffy serves Mountains
                 Edge buyers with the same commitment to excellence we bring to the valley's luxury
                 markets. Dr. Jan Duffy understands that value doesn't mean compromise—it means
-                finding the right home at the right price. For families priced out of Summerlin
-                or Henderson, Mountains Edge delivers comparable lifestyle at accessible prices.
+                finding the right home at the right price. Mountains Edge offers master-planned
+                parks and trails, including Exploration Peak Park.
               </p>
 
               {/* Community Highlights */}
@@ -168,7 +168,7 @@ export default function MountainsEdgePage() {
               <div className="not-prose bg-white border border-slate-200 rounded-xl p-6">
                 <p className="text-slate-700 mb-4">
                   Mountains Edge is served by Clark County School District with several newer schools
-                  built for the growing community:
+                  built for the growing community. Assignments depend on the address, so check zoning with CCSD.
                 </p>
                 <div className="grid md:grid-cols-3 gap-4">
                   <div>
@@ -284,21 +284,6 @@ export default function MountainsEdgePage() {
                 superficial appeal. That expertise—combined with a commitment to client
                 service—ensures Mountains Edge buyers make informed decisions.
               </p>
-            </div>
-          </section>
-
-          {/* Expert Quote */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <div className="bg-blue-50 border-l-4 border-blue-600 rounded-lg p-8">
-              <blockquote className="text-lg text-slate-700 italic mb-4">
-                "Mountains Edge is where I send buyers who want master-planned living without the
-                Summerlin price tag. The park is incredible, the homes are modern, and the value
-                is undeniable. As a REALTOR®, I help clients see
-                that finding the right home isn't about spending the most—it's about spending wisely."
-              </blockquote>
-              <cite className="text-slate-900 font-semibold">
-                — Dr. Jan Duffy, REALTOR®
-              </cite>
             </div>
           </section>
 

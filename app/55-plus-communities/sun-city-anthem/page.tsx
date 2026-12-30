@@ -185,22 +185,8 @@ export default function SunCityAnthemPage() {
                   </h3>
                   <p className="text-slate-700 mb-4">
                     Henderson is its own city, with its own parks, police and services. Crime data
-                    is public: Henderson Police publish a crime map online for any address.
+                    is public. See the police department&apos;s crime map.
                   </p>
-                  <div className="grid md:grid-cols-3 gap-4">
-                    <div className="text-center bg-white rounded-lg p-4">
-                      <div className="text-2xl font-bold text-green-600">#2</div>
-                      <div className="text-sm text-slate-600">Crime Map Online</div>
-                    </div>
-                    <div className="text-center bg-white rounded-lg p-4">
-                      <div className="text-2xl font-bold text-green-600">A+</div>
-                      <div className="text-sm text-slate-600">Livability Score</div>
-                    </div>
-                    <div className="text-center bg-white rounded-lg p-4">
-                      <div className="text-2xl font-bold text-green-600">Low</div>
-                      <div className="text-sm text-slate-600">Property Crime</div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -283,22 +269,6 @@ export default function SunCityAnthemPage() {
                   throughout.
                 </p>
               </div>
-            </div>
-          </section>
-
-          {/* Expert Quote */}
-          <section className="mb-16 max-w-4xl mx-auto">
-            <div className="bg-blue-50 border-l-4 border-blue-600 rounded-r-xl p-8">
-              <blockquote className="text-lg text-slate-700 italic mb-4">
-                "Sun City Anthem combines everything Henderson is known for—safety, quality, and
-                stunning scenery—with the Del Webb lifestyle. The views from the upper sections
-                are spectacular, and the Anthem Center rivals any resort clubhouse I've seen.
-                As a REALTOR®, I help buyers find
-                the right balance of views, price, and proximity to amenities."
-              </blockquote>
-              <cite className="text-slate-900 font-semibold">
-                — Dr. Jan Duffy, REALTOR®
-              </cite>
             </div>
           </section>
 
