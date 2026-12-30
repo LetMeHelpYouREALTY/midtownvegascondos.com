@@ -366,7 +366,11 @@ export default function ServicesPage() {
               When you work with Dr. Jan Duffy, you get a REALTOR® licensed since 2008 · 35 years in Las Vegas with
               a commitment to trust, ethical standards, and putting your interests first.
             </p>
-            <div className="grid md:grid-cols-3 gap-6 text-center mb-8">
+            <div className="grid md:grid-cols-4 gap-6 text-center mb-8">
+              <div>
+                <div className="text-3xl font-bold text-blue-400 mb-2">4.9★</div>
+                <div className="text-slate-300 text-sm">Realtor.com (51 reviews, December 2026)</div>
+              </div>
               <div>
                 <div className="text-3xl font-bold text-blue-400 mb-2">Since 2008</div>
                 <div className="text-slate-300 text-sm">Licensed</div>
